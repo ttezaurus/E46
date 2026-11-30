@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v61</title>
+<title>OBDnoPRO 02v62</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -260,7 +260,7 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
   apply();
   document.addEventListener('DOMContentLoaded',function(){
     apply();
-    var dg=document.getElementById('thDiag');if(dg)dg.textContent='theme: '+(get('thId')||'buds')+' · '+getComputedStyle(document.documentElement).getPropertyValue('--accent')+' · 02v61';
+    var dg=document.getElementById('thDiag');if(dg)dg.textContent='theme: '+(get('thId')||'buds')+' · '+getComputedStyle(document.documentElement).getPropertyValue('--accent')+' · 02v62';
     var row=document.getElementById('thRow');
     function mark(){var id=get('thId')||'buds';[].forEach.call(document.querySelectorAll('#thRow button'),function(b){b.classList.toggle('on',b.getAttribute('data-th')===id);});
       var c=document.getElementById('thColor');if(c)c.value=get('thAcc')||T[id].accent;
@@ -278,7 +278,7 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v61</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v62</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="flags" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский" title="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div>
 <div id="carInfo" style="color:var(--muted);font-size:calc(13*var(--u));margin:0 0 calc(8*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
@@ -520,7 +520,7 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v61';
+const APP_VER = '02v62';
 (() => {
 'use strict';
 
@@ -529,7 +529,7 @@ const APP_VER = '02v61';
 const LANG_BASE = {
   noiseSum: 'Bus / power-supply codes (U10xx–U14xx): {n}', gwBtn: 'VAG gateway probe (read-only)', gwTask: 'Gateway probe', gwTitle: 'Gateway 710: component list search (22 04xx)', gwNeedCan11: 'Gateway probe needs CAN 11-bit. This car: {p}', gwNoResp: 'Gateway 710 did not answer 22 F197.', gwSummary: 'Done. Positive DIDs: {h}. Negative responses: {n}. Send this log.',
   modAbout: 'About module', modIdentTitle: 'Identification', modErrTitle: 'Errors', modClose: 'Close', modIdentBtn: 'Read identification', modNoIdent: 'Identification not read yet', modSys: 'System', modAddr: 'Address',
-  lang: 'en', rpmWarn: 'RPM warning zone, rpm', reportWwhNote: 'WWH-OBD: fault codes via UDS 19; modes 03/07/09/0A, freeze frame and readiness monitors are not available.', tabHelp: 'Help', helpTitle: 'Help', helpProtoText: 'Protocol support (ELM327 over BLE)\n• Standard OBD-II (modes 01, 02, 03, 04, 07, 09, 0A): CAN 11-bit and 29-bit (500 kbit/s), ISO 9141-2. Confirmed by logs: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: supported by the adapter, not verified in the app.\n• Module scan: CAN 11-bit (addresses 700–7FF) and CAN 29-bit (18DA<ECU>F1). Experimental K-Line/KWP scan (BMW-oriented addresses) when the link is ISO 9141 / KWP2000 — read-only, not K-Bus/I-Bus.\n• Module diagnostics (UDS over CAN): fault codes (19), identification and parameters (22), keep-alive (3E). Writing (2E) and risky commands need confirmation and a voltage check. Flashing and authentication (29, 34–38, 3D) are blocked, the app does not compute the seed/key (27), a ready-made frame can be sent.\n• WWH-OBD (ISO 27145, e.g. newer Mercedes): live data via UDS 22 F4xx, codes via 19 42, detected automatically; not verified on a vehicle.\n• Not supported: K-Bus/I-Bus body modules, CAN FD, DoIP.\n• Use the Protocol probe (Settings tab) to collect module replies for analysis: send the log.', helpAbout: 'OBDnoPRO 02v61. Data is stored in this browser only; remote view connects devices directly.', uiScale: 'Interface scale', uiScaleAuto: 'Auto', scanNeedCan11: 'Module scan works on CAN only (11 and 29 bit). This vehicle: {p}', statusScanningKline: 'K-Line/KWP scan (experimental)… up to 2–3 min, do not close the page.', klineScanNote: 'K-Line scan finished: {n} module(s). Experimental — only units answering on diagnostic K-Line (not K-Bus/I-Bus).', klineScanEmpty: 'No modules answered on K-Line. Typical causes: adapter does not support KWP headers, ignition off, or modules sit on K-Bus/I-Bus (not reachable via ELM327).', modRead: 'Read codes', modUnknown: 'Module', modClean: 'no codes', modCodes: 'codes: {n}', modNoResp: 'no response', modMore: 'More', modSelect: 'Select', tilesMore: 'More parameters', guMode: 'Head unit mode', clrMoving: 'Allow clearing codes while moving (this device only)', guAuto: 'Auto', guOn: 'On', guOff: 'Off', hNoData: 'The module did not answer. Check that the ignition is on.', hCanErr: 'CAN bus error. Check the connector and ignition.', hUnable: 'Cannot reach the control unit. Turn the ignition on and try again.', hBusInit: 'K-Line connection failed. Wait a few seconds and try again.', hNoResp: 'The adapter did not answer ({c}).', probeBtn: 'Protocol probe (read-only)', probeTask: 'Protocol probe', probeNeedCan: 'Probe needs a CAN protocol. This vehicle: {p}', udsOtherSum: 'Other supported codes, no fault ({n})', statusKlineWait: 'Waiting for the ECU session to close ({s} s)…', batteryBlock: 'Battery voltage cannot be verified: operation blocked.', udsRawNote: 'raw UDS code (format depends on the ECU)', profTitle: 'Profile', profNamePh: 'Your name (shown to the other side)', profId: 'Your ID: {id}', trustTitle: 'Trusted devices', trustNone: 'No trusted devices yet.', rmAuth: 'Verifying identity…', rmBadProof: 'Identity check failed', rmAskConn: '"{n}" ({id}) wants to connect. Allow?', rmAskHost: 'Connect to "{n}" ({id})?', rmRemember: 'Trust "{n}" next time (no prompt)?', rmWithWho: 'Connected: {n} ({id})', rmNoCrypto: 'Profiles need a secure context (https)', rmDeclined: 'Connection declined', connect: 'Connect adapter', demo: 'Demo', stop: 'Stop', refresh: '↻ Refresh link', rmTurnPh: 'TURN (optional): turn:host:3478|user|password', rmTitle: 'Remote view',
+  lang: 'en', rpmWarn: 'RPM warning zone, rpm', reportWwhNote: 'WWH-OBD: fault codes via UDS 19; modes 03/07/09/0A, freeze frame and readiness monitors are not available.', tabHelp: 'Help', helpTitle: 'Help', helpProtoText: 'Protocol support (ELM327 over BLE)\n• Standard OBD-II (modes 01, 02, 03, 04, 07, 09, 0A): CAN 11-bit and 29-bit (500 kbit/s), ISO 9141-2. Confirmed by logs: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: supported by the adapter, not verified in the app.\n• Module scan: CAN 11-bit (addresses 700–7FF) and CAN 29-bit (18DA<ECU>F1). Experimental K-Line/KWP scan (BMW-oriented addresses) when the link is ISO 9141 / KWP2000 — read-only, not K-Bus/I-Bus.\n• Module diagnostics (UDS over CAN): fault codes (19), identification and parameters (22), keep-alive (3E). Writing (2E) and risky commands need confirmation and a voltage check. Flashing and authentication (29, 34–38, 3D) are blocked, the app does not compute the seed/key (27), a ready-made frame can be sent.\n• WWH-OBD (ISO 27145, e.g. newer Mercedes): live data via UDS 22 F4xx, codes via 19 42, detected automatically; not verified on a vehicle.\n• Not supported: K-Bus/I-Bus body modules, CAN FD, DoIP.\n• Use the Protocol probe (Settings tab) to collect module replies for analysis: send the log.', helpAbout: 'OBDnoPRO 02v62. Data is stored in this browser only; remote view connects devices directly.', uiScale: 'Interface scale', uiScaleAuto: 'Auto', scanNeedCan11: 'Module scan works on CAN only (11 and 29 bit). This vehicle: {p}', statusScanningKline: 'K-Line/KWP scan (experimental)… up to 2–3 min, do not close the page.', klineScanNote: 'K-Line scan finished: {n} module(s). Experimental — only units answering on diagnostic K-Line (not K-Bus/I-Bus).', klineScanEmpty: 'No modules answered on K-Line. Typical causes: adapter does not support KWP headers, ignition off, or modules sit on K-Bus/I-Bus (not reachable via ELM327).', modRead: 'Read codes', modUnknown: 'Module', modClean: 'no codes', modCodes: 'codes: {n}', modNoResp: 'no response', modMore: 'More', modSelect: 'Select', tilesMore: 'More parameters', guMode: 'Head unit mode', clrMoving: 'Allow clearing codes while moving (this device only)', guAuto: 'Auto', guOn: 'On', guOff: 'Off', hNoData: 'The module did not answer. Check that the ignition is on.', hCanErr: 'CAN bus error. Check the connector and ignition.', hUnable: 'Cannot reach the control unit. Turn the ignition on and try again.', hBusInit: 'K-Line connection failed. Wait a few seconds and try again.', hNoResp: 'The adapter did not answer ({c}).', probeBtn: 'Protocol probe (read-only)', probeTask: 'Protocol probe', probeNeedCan: 'Probe needs a CAN protocol. This vehicle: {p}', udsOtherSum: 'Other supported codes, no fault ({n})', statusKlineWait: 'Waiting for the ECU session to close ({s} s)…', batteryBlock: 'Battery voltage cannot be verified: operation blocked.', udsRawNote: 'raw UDS code (format depends on the ECU)', profTitle: 'Profile', profNamePh: 'Your name (shown to the other side)', profId: 'Your ID: {id}', trustTitle: 'Trusted devices', trustNone: 'No trusted devices yet.', rmAuth: 'Verifying identity…', rmBadProof: 'Identity check failed', rmAskConn: '"{n}" ({id}) wants to connect. Allow?', rmAskHost: 'Connect to "{n}" ({id})?', rmRemember: 'Trust "{n}" next time (no prompt)?', rmWithWho: 'Connected: {n} ({id})', rmNoCrypto: 'Profiles need a secure context (https)', rmDeclined: 'Connection declined', connect: 'Connect adapter', demo: 'Demo', stop: 'Stop', refresh: '↻ Refresh link', rmTurnPh: 'TURN (optional): turn:host:3478|user|password', rmTitle: 'Remote view',
   rmNote: 'Direct encrypted (WebRTC) connection between two browsers; a public PeerJS server is used only to set it up. The viewer sees live data and can read codes; clearing codes needs confirmation from the car owner.',
   rmHost: 'Share (I am in the car)', rmView: 'Watch (I am at the computer)', rmOff: 'Disconnect',
   rmCopy: 'Copy', rmShare: 'Send', rmGo: 'Continue',
@@ -593,7 +593,7 @@ const LANG_BASE = {
   buildReport: 'Build report', saveReport: 'Save report',
   blockTitle: 'Module', bmReqPh: 'request, e.g. 7E0', bmRespPh: 'response, e.g. 7E8',
   bmNote: 'Modules appear after "Scan modules" or from a profile. Address can be entered manually. CAN 11/29-bit; on K-Line — experimental KWP scan (BMW).',
-  safeOps: 'Safe Operations', ident: 'Identification', blockDtc: 'Module Codes', clearBlockDtc: 'Clear Module Codes',
+  safeOps: 'Safe Operations', ident: 'Identification', blockDtc: 'Module Codes', clearBlockDtc: 'Clear Module Codes', pumpBtn: 'Fuel pump', pumpStop: 'Stop pump', pumpConfirm: 'Run the fuel pump for up to {s} s? Engine off, ignition on. It stops on timeout or when you press Stop.', pumpUnver: 'This ECU is not verified (routine 030D is confirmed only on EV_ECM20TDI01103L997403J). On any refusal the pump is stopped, no retries.', pumpEngineOn: 'Engine is running, pump not started', pumpNoSession: 'Session 10 03 refused: {r}', pumpNoStatus: 'Pump status not readable: {r}', pumpAlready: 'Pump is already running', pumpStartFail: 'Start refused: {r}', pumpNoStart: 'Pump did not start (DID 0102 stays 00)', pumpRunning: 'Pump running… {s} s', pumpStopped: 'Pump stopped (stop confirmed)', pumpStopFail: '⚠ Stop not confirmed, switch ignition off', crUnsure: 'not confirmed',
   bmDidPh: 'parameter (DID), e.g. F190', readDid: 'Read (22)',
   copies: 'Parameter Copies', copiesNote: 'Every successful parameter read is saved here automatically: this is a backup before any changes.',
   profiles: 'Vehicle Profiles', profilesNote: 'Profile (JSON) describes modules, parameters and procedures for a specific model. You add your own data.',
@@ -749,7 +749,7 @@ const LANG_BASE = {
 const LANG_RU = {
   noiseSum: 'Ошибки шины и питания (U10xx–U14xx): {n}', gwBtn: 'Зонд шлюза VAG (только чтение)', gwTask: 'Зонд шлюза', gwTitle: 'Шлюз 710: поиск списка компонентов (22 04xx)', gwNeedCan11: 'Зонд шлюза нужен для CAN 11 бит. У этой машины: {p}', gwNoResp: 'Шлюз 710 не ответил на 22 F197.', gwSummary: 'Готово. Положительные DID: {h}. Отрицательных ответов: {n}. Пришлите этот лог.',
   modAbout: 'О блоке', modIdentTitle: 'Идентификация', modErrTitle: 'Ошибки', modClose: 'Закрыть', modIdentBtn: 'Считать идентификацию', modNoIdent: 'Идентификация ещё не считана', modSys: 'Система', modAddr: 'Адрес',
-  lang: 'ru', rpmWarn: 'Красная зона оборотов, об/мин', reportWwhNote: 'WWH-OBD: ошибки читаются через UDS 19; режимы 03/07/09/0A, стоп-кадр и мониторы готовности недоступны.', tabHelp: 'Справка', helpTitle: 'Справка', helpProtoText: 'Поддержка протоколов (ELM327 по BLE)\n• Стандартный OBD-II (режимы 01, 02, 03, 04, 07, 09, 0A): CAN 11 бит и 29 бит (500 кбит/с), ISO 9141-2. Подтверждено логами: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: поддерживаются адаптером, в приложении не проверялись.\n• Поиск блоков: CAN 11 бит (адреса 700–7FF) и CAN 29 бит (18DA<блок>F1). Экспериментальный скан K-Line/KWP (адреса в стиле BMW) при связи ISO 9141 / KWP2000 — только чтение, не K-Bus/I-Bus.\n• Диагностика блоков (UDS по CAN): ошибки (19), идентификация и параметры (22), поддержка связи (3E). Запись (2E) и опасные команды — только с подтверждением и проверкой напряжения. Прошивка и авторизация (29, 34–38, 3D) заблокированы, ключ доступа (27) приложение не вычисляет, готовый кадр отправить можно.\n• WWH-OBD (ISO 27145, например новые Mercedes): данные через UDS 22 F4xx, коды через 19 42, определяется автоматически; на машине не проверено.\n• Не поддерживается: кузовные блоки на K-Bus/I-Bus, KWP/TP 2.0 по CAN (старые модули VAG), CAN FD, DoIP.\n• «Зонд протокола» (вкладка «Настройки») собирает ответы блока для анализа: пришлите лог.', helpAbout: 'OBDnoPRO 02v61. Данные хранятся только в браузере этого устройства; удалённый просмотр соединяет устройства напрямую.', uiScale: 'Масштаб интерфейса', uiScaleAuto: 'Авто', scanNeedCan11: 'Поиск блоков работает только на CAN (11 и 29 бит). У этой машины: {p}', statusScanningKline: 'Скан K-Line/KWP (эксперимент)… до 2–3 мин, страницу не закрывайте.', klineScanNote: 'Скан K-Line завершён: блоков {n}. Эксперимент — только блоки, отвечающие по диагностической K-Line (не K-Bus/I-Bus).', klineScanEmpty: 'Ни один блок не ответил по K-Line. Частые причины: адаптер не умеет заголовки KWP, выключено зажигание, или блоки сидят на K-Bus/I-Bus (через ELM327 недоступны).', modRead: 'Читать коды', modUnknown: 'Блок', modClean: 'ошибок нет', modCodes: 'ошибок: {n}', modNoResp: 'нет ответа', modMore: 'Ещё', modSelect: 'Выбрать', tilesMore: 'Ещё параметры', guMode: 'Режим ГУ', clrMoving: 'Разрешить стирание кодов в движении (только на этом устройстве)', guAuto: 'Авто', guOn: 'Вкл', guOff: 'Выкл', hNoData: 'Блок не ответил. Проверьте, что зажигание включено.', hCanErr: 'Ошибка шины CAN. Проверьте разъём и зажигание.', hUnable: 'Не удаётся связаться с блоком управления. Включите зажигание и повторите.', hBusInit: 'Не удалось установить связь по K-Line. Подождите несколько секунд и повторите.', hNoResp: 'Адаптер не ответил ({c}).', probeBtn: 'Зонд протокола (только чтение)', probeTask: 'Зонд протокола', probeNeedCan: 'Зонд нужен для CAN-протоколов. У этой машины: {p}', udsOtherSum: 'Прочие поддерживаемые коды без отказа ({n})', statusKlineWait: 'Ждём завершения сеанса блока ({s} с)…', batteryBlock: 'Напряжение не удалось проверить: операция заблокирована.', udsRawNote: 'сырой UDS-код (формат зависит от блока)', profTitle: 'Профиль', profNamePh: 'Ваше имя (видит вторая сторона)', profId: 'Ваш ID: {id}', trustTitle: 'Доверенные устройства', trustNone: 'Доверенных пока нет.', rmAuth: 'Проверка личности…', rmBadProof: 'Не удалось подтвердить личность', rmAskConn: '«{n}» ({id}) хочет подключиться. Разрешить?', rmAskHost: 'Подключиться к «{n}» ({id})?', rmRemember: 'Доверять «{n}» в дальнейшем (без вопроса)?', rmWithWho: 'Подключено: {n} ({id})', rmNoCrypto: 'Для профилей нужен защищённый контекст (https)', rmDeclined: 'Подключение отклонено', connect: 'Подключить адаптер', demo: 'Демо', stop: 'Остановить', refresh: '↻ Обновить связь', rmTurnPh: 'TURN (необязательно): turn:host:3478|логин|пароль',
+  lang: 'ru', rpmWarn: 'Красная зона оборотов, об/мин', reportWwhNote: 'WWH-OBD: ошибки читаются через UDS 19; режимы 03/07/09/0A, стоп-кадр и мониторы готовности недоступны.', tabHelp: 'Справка', helpTitle: 'Справка', helpProtoText: 'Поддержка протоколов (ELM327 по BLE)\n• Стандартный OBD-II (режимы 01, 02, 03, 04, 07, 09, 0A): CAN 11 бит и 29 бит (500 кбит/с), ISO 9141-2. Подтверждено логами: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: поддерживаются адаптером, в приложении не проверялись.\n• Поиск блоков: CAN 11 бит (адреса 700–7FF) и CAN 29 бит (18DA<блок>F1). Экспериментальный скан K-Line/KWP (адреса в стиле BMW) при связи ISO 9141 / KWP2000 — только чтение, не K-Bus/I-Bus.\n• Диагностика блоков (UDS по CAN): ошибки (19), идентификация и параметры (22), поддержка связи (3E). Запись (2E) и опасные команды — только с подтверждением и проверкой напряжения. Прошивка и авторизация (29, 34–38, 3D) заблокированы, ключ доступа (27) приложение не вычисляет, готовый кадр отправить можно.\n• WWH-OBD (ISO 27145, например новые Mercedes): данные через UDS 22 F4xx, коды через 19 42, определяется автоматически; на машине не проверено.\n• Не поддерживается: кузовные блоки на K-Bus/I-Bus, KWP/TP 2.0 по CAN (старые модули VAG), CAN FD, DoIP.\n• «Зонд протокола» (вкладка «Настройки») собирает ответы блока для анализа: пришлите лог.', helpAbout: 'OBDnoPRO 02v62. Данные хранятся только в браузере этого устройства; удалённый просмотр соединяет устройства напрямую.', uiScale: 'Масштаб интерфейса', uiScaleAuto: 'Авто', scanNeedCan11: 'Поиск блоков работает только на CAN (11 и 29 бит). У этой машины: {p}', statusScanningKline: 'Скан K-Line/KWP (эксперимент)… до 2–3 мин, страницу не закрывайте.', klineScanNote: 'Скан K-Line завершён: блоков {n}. Эксперимент — только блоки, отвечающие по диагностической K-Line (не K-Bus/I-Bus).', klineScanEmpty: 'Ни один блок не ответил по K-Line. Частые причины: адаптер не умеет заголовки KWP, выключено зажигание, или блоки сидят на K-Bus/I-Bus (через ELM327 недоступны).', modRead: 'Читать коды', modUnknown: 'Блок', modClean: 'ошибок нет', modCodes: 'ошибок: {n}', modNoResp: 'нет ответа', modMore: 'Ещё', modSelect: 'Выбрать', tilesMore: 'Ещё параметры', guMode: 'Режим ГУ', clrMoving: 'Разрешить стирание кодов в движении (только на этом устройстве)', guAuto: 'Авто', guOn: 'Вкл', guOff: 'Выкл', hNoData: 'Блок не ответил. Проверьте, что зажигание включено.', hCanErr: 'Ошибка шины CAN. Проверьте разъём и зажигание.', hUnable: 'Не удаётся связаться с блоком управления. Включите зажигание и повторите.', hBusInit: 'Не удалось установить связь по K-Line. Подождите несколько секунд и повторите.', hNoResp: 'Адаптер не ответил ({c}).', probeBtn: 'Зонд протокола (только чтение)', probeTask: 'Зонд протокола', probeNeedCan: 'Зонд нужен для CAN-протоколов. У этой машины: {p}', udsOtherSum: 'Прочие поддерживаемые коды без отказа ({n})', statusKlineWait: 'Ждём завершения сеанса блока ({s} с)…', batteryBlock: 'Напряжение не удалось проверить: операция заблокирована.', udsRawNote: 'сырой UDS-код (формат зависит от блока)', profTitle: 'Профиль', profNamePh: 'Ваше имя (видит вторая сторона)', profId: 'Ваш ID: {id}', trustTitle: 'Доверенные устройства', trustNone: 'Доверенных пока нет.', rmAuth: 'Проверка личности…', rmBadProof: 'Не удалось подтвердить личность', rmAskConn: '«{n}» ({id}) хочет подключиться. Разрешить?', rmAskHost: 'Подключиться к «{n}» ({id})?', rmRemember: 'Доверять «{n}» в дальнейшем (без вопроса)?', rmWithWho: 'Подключено: {n} ({id})', rmNoCrypto: 'Для профилей нужен защищённый контекст (https)', rmDeclined: 'Подключение отклонено', connect: 'Подключить адаптер', demo: 'Демо', stop: 'Остановить', refresh: '↻ Обновить связь', rmTurnPh: 'TURN (необязательно): turn:host:3478|логин|пароль',
   rmTitle: 'Удалённый просмотр',
   rmNote: 'Прямое шифрованное (WebRTC) соединение между браузерами; публичный сервер PeerJS нужен только для установки связи. Наблюдатель видит параметры и читает коды; стирание кодов — только с подтверждения владельца.',
   rmHost: 'Раздать (я в машине)', rmView: 'Наблюдать (я за компьютером)', rmOff: 'Отключить',
@@ -814,7 +814,7 @@ const LANG_RU = {
   buildReport: 'Собрать отчёт', saveReport: 'Сохранить отчёт',
   blockTitle: 'Блок', bmReqPh: 'запрос, напр. 7E0', bmRespPh: 'ответ, напр. 7E8',
   bmNote: 'Блоки появляются после «Найти блоки» или из профиля. Адрес можно ввести вручную. CAN 11/29 бит; на K-Line — экспериментальный скан KWP (BMW).',
-  safeOps: 'Безопасные операции', ident: 'Идентификация', blockDtc: 'Ошибки блока', clearBlockDtc: 'Стереть ошибки блока',
+  safeOps: 'Безопасные операции', ident: 'Идентификация', blockDtc: 'Ошибки блока', clearBlockDtc: 'Стереть ошибки блока', pumpBtn: 'Топливный насос', pumpStop: 'Остановить насос', pumpConfirm: 'Включить топливный насос максимум на {s} с? Двигатель заглушен, зажигание включено. Насос выключится по таймеру или по кнопке «Остановить насос».', pumpUnver: 'Этот блок не проверялся (routine 030D подтверждена только на EV_ECM20TDI01103L997403J). При любом отказе насос останавливается, повторов нет.', pumpEngineOn: 'Двигатель работает, насос не включён', pumpNoSession: 'Сессия 10 03 отклонена: {r}', pumpNoStatus: 'Статус насоса не читается: {r}', pumpAlready: 'Насос уже работает', pumpStartFail: 'Старт отклонён: {r}', pumpNoStart: 'Насос не включился (DID 0102 остался 00)', pumpRunning: 'Насос работает… {s} с', pumpStopped: 'Насос остановлен (стоп подтверждён)', pumpStopFail: '⚠ Стоп не подтверждён, выключите зажигание', crUnsure: 'не подтверждено',
   bmDidPh: 'параметр (DID), напр. F190', readDid: 'Прочитать (22)',
   copies: 'Копии параметров', copiesNote: 'Каждое успешное чтение параметра сохраняется здесь автоматически: это резервная копия перед любыми изменениями.',
   profiles: 'Профили машин', profilesNote: 'Профиль (JSON) описывает блоки, параметры и процедуры конкретной модели. Свои данные добавляете вы сами.',
@@ -1033,7 +1033,7 @@ const LANG_DE = {
   buildReport: 'Bericht erstellen', saveReport: 'Bericht speichern',
   blockTitle: 'Modul', bmReqPh: 'Anfrage, z. B. 7E0', bmRespPh: 'Antwort, z. B. 7E8',
   bmNote: 'Module erscheinen nach «Module scannen» oder aus einem Profil. Adresse manuell möglich. CAN 11/29-Bit; auf K-Line — experimenteller KWP-Scan (BMW).',
-  safeOps: 'Sichere Operationen', ident: 'Identifikation', blockDtc: 'Modulcodes', clearBlockDtc: 'Modulcodes löschen',
+  safeOps: 'Sichere Operationen', ident: 'Identifikation', blockDtc: 'Modulcodes', clearBlockDtc: 'Modulcodes löschen', pumpBtn: 'Kraftstoffpumpe', pumpStop: 'Pumpe stoppen', pumpConfirm: 'Kraftstoffpumpe für höchstens {s} s einschalten? Motor aus, Zündung an. Sie stoppt nach Ablauf oder mit „Pumpe stoppen“.', pumpUnver: 'Dieses Steuergerät ist nicht geprüft (Routine 030D nur auf EV_ECM20TDI01103L997403J bestätigt). Bei jeder Ablehnung wird die Pumpe gestoppt, keine Wiederholung.', pumpEngineOn: 'Motor läuft, Pumpe nicht gestartet', pumpNoSession: 'Sitzung 10 03 abgelehnt: {r}', pumpNoStatus: 'Pumpenstatus nicht lesbar: {r}', pumpAlready: 'Pumpe läuft bereits', pumpStartFail: 'Start abgelehnt: {r}', pumpNoStart: 'Pumpe startete nicht (DID 0102 bleibt 00)', pumpRunning: 'Pumpe läuft… {s} s', pumpStopped: 'Pumpe gestoppt (bestätigt)', pumpStopFail: '⚠ Stopp nicht bestätigt, Zündung ausschalten', crUnsure: 'nicht bestätigt',
   bmDidPh: 'Parameter (DID), z. B. F190', readDid: 'Lesen (22)',
   copies: 'Parameterkopien', copiesNote: 'Jedes erfolgreiche Lesen eines Parameters wird hier automatisch gespeichert: das ist die Sicherung vor Änderungen.',
   profiles: 'Fahrzeugprofile', profilesNote: 'Profil (JSON) beschreibt Module, Parameter und Prozeduren für ein bestimmtes Modell. Eigene Daten fügen Sie selbst hinzu.',
@@ -1946,7 +1946,7 @@ async function clearAllMods() {
         b = await countCodes(m);
         await udsSetup(m);
         const cr = await clearAny(m), r = cr.r;
-        if (cr.ok) { res = (r.pos ? 'OK' : t('nrc_78')) + (cr.kind === 'KWP' ? ' (KWP)' : ''); if (!r.pos) await sleep(2500); a = await countCodes(m); if (a >= 0) setModStat(m.req, a); }
+        if (cr.ok) { res = (r.pos ? 'OK' : t('nrc_78')) + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : ''); if (!r.pos) await sleep(2500); a = await countCodes(m); if (a >= 0) setModStat(m.req, a); }
         else res = r.nrc ? r.text + ' (NRC ' + r.nrc + ')' : r.text;
       } catch (e) { if (fatalErr(e)) throw e; res = errText(e); }
       lines.push(nm(m) + ' [' + m.req + ']: ' + (b >= 0 ? b : '?') + ' → ' + (a >= 0 ? a : '?') + ' · ' + res);
@@ -2102,14 +2102,16 @@ function modDialog(m, idx, title) {
     runAct(async () => {
       outSel = '#mde' + idx;
       let msg = '';
-      try { if (!(await clearGate())) { msg = t('batteryBlock'); throw new Error('gate'); } await udsSetup(m); const cr = await clearAny(m); msg = t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : ''); if (cr.ok && !cr.r.pos) await sleep(2500); }
+      try { if (!(await clearGate())) { msg = t('batteryBlock'); throw new Error('gate'); } await udsSetup(m); const cr = await clearAny(m); msg = t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : ''); if (cr.ok && !cr.r.pos) await sleep(2500); }
       catch (e) { if (fatalErr(e)) throw e; if (e.message !== 'gate') msg = errText(e); }
       await udsDTC(m, '0C');
       const o = $(outSel); if (o) o.insertBefore(document.createTextNode(msg + '\n'), o.firstChild);
     }, true, t('clearBlockDtc') + ' ' + m.req);
   };
   row.append(mkb(t('modRead'), () => readCodes('0C')), mkb(t('modIdentBtn'), refreshIdent, 'sec'), mkb('All', () => readCodes('FF'), 'sec'), mkb(t('clearBlockDtc'), clearHere, 'danger'), mkb(t('modClose'), () => dlg.close(), 'sec'));
-  dlg.append(h, ad, h4i, idBox, h4e, erBox, row);
+  dlg.append(h, ad, h4i, idBox, h4e, erBox);
+  if (m.req === '7E0' && isCrafter2E()) dlg.append(crafterPumpUI(m));
+  dlg.append(row);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   return dlg;
 }
@@ -2182,7 +2184,7 @@ async function autoProbeOne(m) {
       const tx = asciiOf(r.h);
       if (tx) {
         if (k === 'sys') m.autoName = tx.slice(0, 40);
-        else if (k === 'odx') { m.info.push([k, tx]); const v = vagByOdx(tx); if (v) { m.vagAddr = v.addr; m.autoName = v.name + (m.autoName ? ' (' + m.autoName + ')' : ''); } }
+        else if (k === 'odx') { m.info.push([k, tx]); if (m.req === '7E0') { engOdx = tx; engOdxVin = car && car.vin || ''; } const v = vagByOdx(tx); if (v) { m.vagAddr = v.addr; m.autoName = v.name + (m.autoName ? ' (' + m.autoName + ')' : ''); } }
         else m.info.push([k, tx]);
       }
       silent = 0;
@@ -2465,12 +2467,31 @@ function bmwCard() {
 }
 const UDS_ST = ['testFailed', 'failedThisCycle', 'pending', 'confirmed', 'notCompletedSinceClear', 'failedSinceClear', 'notCompletedThisCycle', 'warningIndicator'];
 // 3 байта DTC + байт статуса. P/C/B/U-код строим только для эмиссионных блоков (7E0-7E7), иначе показываем сырой hex.
+// v62: хвост ответа 55555555 / AAAAAAAA — паддинг (ELM отдаёт последний кадр целиком), а не код: раньше из него получался фантомный C1555.
+// VW Crafter 2E (2.0 TDI, блок 7E0): блок отдаёт внутренние номера Bosch/VAG (0027, 0025, 0013), а не SAE. Как P-коды их показывать нельзя
+// (у рядного дизеля нет банка 2 и VVT). Лог Launch + фото 30.11.2026, одна машина (CKTB, EV_ECM20TDI01103L997403J).
+const isCrafter2E = () => /^WV[12]ZZZ2E/.test(car && car.vin || '');
+let engOdx = '', engOdxVin = '';
+const odxOf7E0 = () => {
+  if (engOdx && engOdxVin === (car && car.vin || '')) return engOdx;
+  const e = (foundMods || []).find(x => x.req === '7E0'), o = e && (e.info || []).find(([k]) => k === 'odx');
+  return o ? o[1] : '';
+};
+const crafterTbl = () => isCrafter2E() && /EV_ECM20TDI/i.test(odxOf7E0());
+// sure:true — подтверждено (режим 03 дал P2251, Launch: «пассивный» P225100, статус 68). sure:false — по порядку списка, различить можно отключая датчики по одному.
+const CRAFTER_DTC = {'0013F1': {sae: 'P2251', sure: true}, '002751': {sae: 'P0104', sure: false}, '00253B': {sae: 'P0105', sure: false}};
 function decodeUdsDtc(h, emission) {
   if (!/^[0-9A-Fa-f]{8}$/.test(h)) return null;
   const raw = h.substr(0, 6).toUpperCase();
-  if (raw === '000000' || h.toUpperCase() === 'AAAAAAAA') return null;
+  if (raw === '000000' || raw === '555555' || raw === 'AAAAAA') return null;
   const st = parseInt(h.substr(6, 2), 16);
-  return {raw, ftb: raw.slice(4), obd: (emission || isVag()) ? decodeDTC(raw.slice(0, 4)) : null, st: h.substr(6, 2).toUpperCase(),
+  let obd, hint;
+  if (emission && isCrafter2E()) {
+    const cm = crafterTbl() ? CRAFTER_DTC[raw] : null;
+    obd = cm && cm.sure ? cm.sae : null;
+    if (cm && !cm.sure) hint = '≈' + cm.sae + '? ' + describe(cm.sae) + ' (' + t('crUnsure') + ')';
+  } else obd = (emission || isVag()) ? decodeDTC(raw.slice(0, 4)) : null;
+  return {raw, ftb: raw.slice(4), obd, hint, st: h.substr(6, 2).toUpperCase(),
     flags: UDS_ST.filter((n, i) => st & (1 << i)).join(', ') || '-'};
 }
 // v52: расширенные данные и стоп-кадр кода (UDS 19 06 / 19 04, запись FF = все). Только чтение. Разбор пока сырой: сверяем на машине.
@@ -2500,7 +2521,7 @@ function withExt(el, e) {
 }
 function rawRow(e) {
   const d = document.createElement('div'), pre = '0x' + e.raw + ' [' + (e.flags === 'KWP' ? 'KWP ' + e.st : stBadges(e.st) + ' ' + stLabel(e.st) + ' ' + e.st + ': ' + e.flags) + '] -- ';
-  const rawTxt = () => userDesc[e.raw] || t('udsRawNote');
+  const rawTxt = () => userDesc[e.raw] || e.hint || t('udsRawNote');
   d.textContent = pre + rawTxt() + ' ';
   d.appendChild(searchLink('0x' + e.raw));
   const bt = dictBtn(e.raw, () => { d.firstChild.nodeValue = pre + rawTxt() + ' '; });
@@ -2533,9 +2554,76 @@ async function clearAny(m) {
   let r = await ud('14FFFFFF', 10000);
   if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'};
   if (/^DA/.test(m.req)) return {ok: false, r};
+  // v62: блок двигателя отвечает 7F 14 11, а режим 04 работает (Crafter 2E, лог Launch: 7F 04 78 → 44)
+  if (/^7E[0-7]$/.test(m.req) && (r.nrc === '11' || !r.h)) {
+    const k = await ud('04', 10000);
+    log('OBD ' + m.req + ' clear 04: ' + (k.raw && k.raw.length ? k.raw.join(' | ') : 'no answer'));
+    if (k.pos || k.pend) return {ok: true, r: k, kind: 'OBD 04'};
+  }
   if (['7F', '80'].includes(r.nrc)) { await kwpSession(m); r = await ud('14FFFFFF', 10000); if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'}; }
   if (!r.h || ['11', '12', '13', '7F', '80'].includes(r.nrc)) return await kwpTry();
   return {ok: false, r};
+}
+// v62: топливный насос VW Crafter 2E. Подтверждено логом Launch на одном блоке (CKTB, EV_ECM20TDI01103L997403J):
+// 31 01 030D 04 → (7F 31 78) → 71 01 030D; статус DID 0102: 00 нет, C0 работает; стоп 31 02 030D → 71 02. ~41 с. Назначение байта 04 не расшифровано.
+const PUMP = {routine: '030D', opt: '04', did: '0102', run: 0xC0, maxMs: 45000};
+let pumpStop = false;
+async function crafterPump(m, show) {
+  const S = PUMP; let started = false, ran = false, stopOk = false;
+  try { const rb = await bytes(0x0C, 3000); if (rb && rb.length >= 2 && ((rb[0] << 8) | rb[1]) > 0) { show(t('pumpEngineOn')); return; } } catch (e) { if (fatalErr(e)) throw e; }
+  if (!(await clearSpeedGate())) return;
+  try {
+    await udsSetup(m);
+    let r = await ud('1003', 4000);
+    if (!r.pos) { show(t('pumpNoSession', {r: r.text})); return; }
+    r = await ud('22' + S.did, 3000);
+    if (!r.h.startsWith('62' + S.did)) { show(t('pumpNoStatus', {r: r.text})); return; }
+    if ((parseInt(r.h.substr(6, 2), 16) & S.run) === S.run) { show(t('pumpAlready')); return; }
+    r = await ud('3101' + S.routine + S.opt, 6000);
+    log('pump start: ' + ((r.raw || []).join(' | ') || 'no answer'));
+    if (!(r.pos || r.pend)) { show(t('pumpStartFail', {r: r.text})); return; }
+    started = true;
+    const t0 = performance.now(); let keep = t0;
+    while (running && !pumpStop && performance.now() - t0 < S.maxMs) {
+      await sleep(350);
+      if (performance.now() - keep > 2000) { keep = performance.now(); try { await ud('3E00', 2000); } catch (e) { if (fatalErr(e)) throw e; } }
+      const s = await ud('22' + S.did, 2000);
+      if (!s.h.startsWith('62' + S.did)) continue;
+      const on = (parseInt(s.h.substr(6, 2), 16) & S.run) === S.run;
+      if (on) ran = true;
+      show(t('pumpRunning', {s: Math.round((performance.now() - t0) / 1000)}));
+      if (!on && !ran && performance.now() - t0 > 3500) { show(t('pumpNoStart')); break; }
+      if (!on && ran) break; // блок сам выключил насос
+    }
+  } finally {
+    if (started) { // стоп всегда: и при ошибке, и при обрыве связи
+      for (let i = 0; i < 2 && !stopOk; i++) {
+        try { const r = await ud('3102' + S.routine, 5000); log('pump stop: ' + ((r.raw || []).join(' | ') || 'no answer')); stopOk = !!r.pos; }
+        catch (e) { log('! pump stop: ' + errText(e)); }
+      }
+      show(stopOk ? t('pumpStopped') : t('pumpStopFail'));
+    }
+  }
+}
+function crafterPumpUI(m) {
+  const box = document.createElement('div'); box.className = 'mb'; box.style.flexWrap = 'wrap';
+  const out = document.createElement('div'); out.style.cssText = 'font-size:12px;margin:4px 0;white-space:pre-wrap;flex-basis:100%';
+  const go = document.createElement('button'); go.className = 'danger'; go.textContent = t('pumpBtn');
+  const stp = document.createElement('button'); stp.className = 'sec'; stp.textContent = t('pumpStop'); stp.style.display = 'none';
+  stp.onclick = () => { pumpStop = true; };
+  go.onclick = () => {
+    if (!running) { status(t('statusNoLink')); return; }
+    if (roGuard()) return;
+    const ver = /EV_ECM20TDI01103L997403J/i.test(odxOf7E0());
+    if (!confirm(t('pumpConfirm', {s: Math.round(PUMP.maxMs / 1000)}) + (ver ? '' : '\n\n⚠ ' + t('pumpUnver')))) return;
+    pumpStop = false; out.textContent = '';
+    runAct(async () => {
+      go.style.display = 'none'; stp.style.display = '';
+      try { await crafterPump(m, txt => { out.textContent = txt; }); }
+      finally { go.style.display = ''; stp.style.display = 'none'; }
+    }, false, t('pumpBtn') + ' ' + m.req);
+  };
+  box.append(go, stp, out); return box;
 }
 async function kwpSession(m) {
   for (const s of KWP_SESS) {
@@ -3958,7 +4046,7 @@ function initBlocks() {
     if (roGuard()) return;
     const m = bmMod(); if (!m) return;
     if (!confirm(t('clearModulePrompt', {m: MODN[m.req] || m.req, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : ''))) return;
-    runAct(async () => { if (!(await clearGate())) return; await udsSetup(m); const cr = await clearAny(m); bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : '')); }, false, t('clearBlockDtc') + ' ' + m.req);
+    runAct(async () => { if (!(await clearGate())) return; await udsSetup(m); const cr = await clearAny(m); bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : '')); }, false, t('clearBlockDtc') + ' ' + m.req);
   };
   $('#bmRead').onclick = () => bmRead($('#bmDid').value);
   { const pb = $('#bmPre'); if (pb) [['0286', 'клемма 30 (тест)'], ['2203', 'пробег (тест)'], ['F40D', 'speed'], ['F40C', 'rpm'], ['F19E', 'ODX']].forEach(([d, n]) => { const b = document.createElement('button'); b.className = 'sec'; b.textContent = d; b.title = n; b.onclick = () => { $('#bmDid').value = d; bmRead(d, n); }; pb.appendChild(b); }); }
