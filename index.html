@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v62</title>
+<title>OBDnoPRO 02v62 — UI refresh</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -219,6 +219,152 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 @media (min-width:600px){:root[data-skin="buds"] main{max-width:calc(1000*var(--u))}}
 @media (min-width:800px) and (orientation:landscape){:root[data-skin="buds"] .tabs button[aria-selected="true"]{box-shadow:inset calc(4*var(--u)) 0 0 var(--accent)}}
 @media (min-width:1100px){:root[data-skin="buds"] main{max-width:calc(1500*var(--u))}:root[data-skin="buds"] .grid{grid-template-columns:repeat(auto-fill,minmax(calc(230*var(--u)),1fr))}}
+
+/* ===== OBDnoPRO 02v63 UI layer: professional workshop layout ===== */
+:root{
+  --ui-radius:14px;
+  --ui-shadow:0 8px 24px rgba(0,0,0,.10);
+  --ui-focus:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);
+}
+html{scroll-behavior:smooth}
+body{letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+main{padding:14px clamp(12px,2vw,28px) calc(104px + env(safe-area-inset-bottom,0px))}
+h1{font-size:clamp(21px,2vw,27px);letter-spacing:.015em}
+#flags{margin-left:auto;align-items:center}
+#flags button{border-radius:9px!important;min-width:38px;min-height:34px}
+#carInfo{
+  display:inline-flex!important;align-items:center;gap:8px;
+  padding:7px 11px;margin:2px 0 10px!important;
+  border:1px solid var(--line);border-radius:10px;
+  background:var(--card);font-weight:600;
+}
+#topbar{gap:10px;padding:5px 0 9px}
+#topbar #sbar{
+  min-height:46px;box-sizing:border-box;border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);gap:8px 14px;
+}
+#sbar .gr{font-weight:700}
+#ctl{gap:7px}
+#ctl #bConn{min-height:46px;padding-inline:18px;border-radius:11px;font-weight:700}
+#ctl #bMore{min-height:46px;border-radius:11px}
+#status{padding:0 2px;margin:2px 0 10px;line-height:1.45}
+#alarm{border-radius:11px!important;font-weight:650}
+.tabs{
+  gap:7px;padding:8px;margin:8px 0 12px;
+  border:1px solid var(--line);border-radius:15px;
+  background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+.tabs button{
+  min-height:48px;border-radius:10px!important;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:2px;font-size:12px!important;font-weight:700;
+}
+.tabs button::before{width:19px;height:19px;margin:0}
+.tabs button[aria-selected="true"]{
+  background:var(--accent)!important;color:var(--acc-text)!important;
+  border:1px solid var(--accent)!important;box-shadow:none!important;
+}
+.tabs button:not([aria-selected="true"]){background:transparent!important}
+.subbar{
+  gap:7px;padding:3px 1px 9px;margin-bottom:12px;
+  scrollbar-width:thin;
+}
+.subbar button{
+  min-height:38px;padding:7px 13px!important;border-radius:9px!important;
+  font-size:12px!important;font-weight:650;
+}
+.subbar button:not(.on){background:var(--card)!important}
+h2{font-size:14px;letter-spacing:.035em;margin-top:20px}
+.panel-note{line-height:1.5;max-width:90ch}
+.row{gap:8px}
+.row button{min-height:40px}
+button,select,input,textarea{transition:border-color .15s,background-color .15s,opacity .15s,transform .15s}
+button{font-weight:650;letter-spacing:0!important;text-transform:none!important}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:none;box-shadow:var(--ui-focus);border-color:var(--accent)!important
+}
+.card{
+  border:1px solid var(--line)!important;border-radius:var(--ui-radius)!important;
+  box-shadow:0 2px 9px rgba(0,0,0,.035);
+}
+.card:not(.mod){border-top:1px solid var(--line)!important}
+.card small{letter-spacing:.035em!important;font-weight:650}
+.grid{gap:10px}
+.grid .card{min-width:0}
+.card.big{min-height:104px}
+.card.big b{font-size:clamp(30px,4vw,42px)}
+#grid.bigg,#grid2.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#moreTiles{margin-top:10px}
+details{
+  border:1px solid var(--line);border-radius:12px;padding:9px 12px;
+  background:color-mix(in srgb,var(--card) 72%,transparent);
+}
+details>summary{cursor:pointer;font-weight:650}
+details[open]>summary{margin-bottom:8px}
+.prm,.warn,#log,textarea,select,input:not([type=checkbox]){
+  border-radius:10px!important
+}
+.card.mod{box-shadow:none;border-left:3px solid var(--accent)!important}
+.card.mod .mst{font-weight:700}
+#dtc .card,#mods .card{margin-bottom:8px}
+#report,#udsOut,#tOut,#bmOut,#dsOut,#dsgOut,#batOut,#repDiff{
+  overflow-wrap:anywhere;line-height:1.55
+}
+#task .box{box-shadow:var(--ui-shadow)}
+dialog.mdlg{box-shadow:var(--ui-shadow)}
+/* Mobile: navigation is reachable by thumb; content keeps a safe bottom gutter. */
+@media(max-width:799px){
+  main{padding-inline:12px}
+  .tabs{
+    position:fixed!important;left:10px;right:10px;
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto!important;
+    z-index:45;margin:0;padding:6px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    box-shadow:0 8px 28px rgba(0,0,0,.22);
+    backdrop-filter:blur(16px);
+    background:color-mix(in srgb,var(--card) 92%,transparent);
+  }
+  .tabs button{min-height:48px;font-size:11px!important}
+  .tabs button::before{width:18px;height:18px}
+  #topbar{position:relative;top:auto}
+  #topbar #sbar{flex:1 1 100%;order:1}
+  #topbar #ctl{order:2;width:100%;display:flex}
+  #topbar #ctl #bConn{flex:1}
+  #status{font-size:13px}
+  .subbar{position:sticky;top:0;z-index:19;background:var(--bg)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid .card{padding:11px}
+  .card b{font-size:22px}
+  .card.big{min-height:96px}
+  .row button{flex:1 1 auto}
+}
+@media(max-width:380px){
+  main{padding-inline:9px}
+  #sbar{font-size:12px!important}
+  #sbar .gr{min-width:110px}
+  .tabs{left:7px;right:7px}
+  .tabs button{font-size:10px!important}
+  .grid{gap:7px}
+  .grid .card{padding:9px}
+  .card.big b{font-size:29px}
+}
+/* Desktop: stable workbench proportions and more breathing room. */
+@media(min-width:800px){
+  main{max-width:1680px;padding:18px 26px 36px}
+  main>nav.tabs{align-self:start;position:sticky;top:12px;display:flex;flex-direction:column;padding:8px}
+  main>nav.tabs button{min-height:54px;align-items:flex-start;padding:10px 14px!important}
+  main>nav.tabs button::before{display:none}
+  main>section.tab-panel{min-width:0}
+  .subbar{top:8px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  #grid.bigg,#grid2.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Wide landscape HUD / data views remain untouched by the shell navigation. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
  <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1c69d4">
@@ -278,7 +424,7 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v62</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v62 · UI</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="flags" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский" title="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div>
 <div id="carInfo" style="color:var(--muted);font-size:calc(13*var(--u));margin:0 0 calc(8*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
