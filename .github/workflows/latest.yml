@@ -1,19 +1,67 @@
 name: latest-to-index
 on:
   push:
-    paths: ['*v[0-9]*.html']
+    paths:
+      - '*v[0-9]*.html'
+      - 'profiles/**'
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: latest-to-index
+  cancel-in-progress: false
 jobs:
   idx:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          f=$(ls | grep -E '^[0-9]*v[0-9]+\.html$' | sed -E 's/^([0-9]*v)([0-9]+)\.html$/\2 &/' | sort -n | tail -1 | cut -d' ' -f2)
+      - name: index, cache, profiles
+        run: |
+          set -eo pipefail
+          # 1. самая новая версия: 02v69.html -> index.html
+          f=$(ls | grep -E '^[0-9]*v[0-9]+\.html$' | sed -E 's/^([0-9]*v)([0-9]+)\.html$/\2 &/' | sort -n | tail -1 | cut -d' ' -f2 || true)
+          if [ -z "$f" ]; then echo "no versioned html found"; exit 1; fi
           echo "latest: $f"
           cp "$f" index.html
+          # 2. версия кэша = APP_VER из файла (запасной вариант: имя файла)
+          ver=$(grep -oE "APP_VER *= *'[^']+'" "$f" | head -1 | sed -E "s/.*'([^']+)'/\1/" || true)
+          if ! [[ "$ver" =~ ^[A-Za-z0-9._-]+$ ]]; then ver="${f%.html}"; fi
+          echo "cache version: $ver"
+          if [ -f sw.js ]; then
+            sed -i -E "s|^const CACHE_NAME = .*|const CACHE_NAME = 'obdnopro-${ver}';|" sw.js
+          fi
+          # 3. список профилей машин: profiles/*.json -> profiles/index.json
+          if [ -d profiles ]; then
+            python3 - <<'PY'
+          import glob, json, os
+          items = []
+          for p in sorted(glob.glob('profiles/*.json')):
+              base = os.path.basename(p)
+              if base == 'index.json':
+                  continue
+              try:
+                  d = json.load(open(p, encoding='utf-8'))
+                  if not isinstance(d, dict):
+                      raise ValueError('top level must be an object')
+              except Exception as e:
+                  print(f'::warning file={p}::profile skipped, invalid JSON: {e}')
+                  continue
+              stem = os.path.splitext(base)[0]
+              items.append({'file': base, 'id': d.get('id', stem), 'name': d.get('name', stem), 'version': d.get('version', 1)})
+          with open('profiles/index.json', 'w', encoding='utf-8') as fh:
+              json.dump({'profiles': items}, fh, ensure_ascii=False, indent=1)
+              fh.write('\n')
+          print(f'profiles listed: {len(items)}')
+          PY
+          fi
+          # 4. коммит, если что-то изменилось
           git config user.name github-actions
           git config user.email actions@github.com
           git add index.html
-          git diff --cached --quiet || (git commit -m "index = $f" && git push)
+          if [ -f sw.js ]; then git add sw.js; fi
+          if [ -f profiles/index.json ]; then git add profiles/index.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "index = $f, cache = $ver"
+            git pull --rebase
+            git push
+          fi
