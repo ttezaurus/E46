@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v62 — UI refresh</title>
+<title>OBDnoPRO 02v65 — CORE</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -220,6 +220,15 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 @media (min-width:800px) and (orientation:landscape){:root[data-skin="buds"] .tabs button[aria-selected="true"]{box-shadow:inset calc(4*var(--u)) 0 0 var(--accent)}}
 @media (min-width:1100px){:root[data-skin="buds"] main{max-width:calc(1500*var(--u))}:root[data-skin="buds"] .grid{grid-template-columns:repeat(auto-fill,minmax(calc(230*var(--u)),1fr))}}
 
+/* v65: цвет ошибок + удержание */
+.sev{border-radius:10px;border-left:4px solid var(--line);padding-left:10px}
+.sev-w{background:var(--card)}.sev-y{background:rgba(240,160,32,.17);border-left-color:#f0a020}.sev-r{background:rgba(198,40,40,.17);border-left-color:var(--danger)}
+#hold{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+#hold .box{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(92vw,440px);box-sizing:border-box}
+#hold .msg{white-space:pre-line;margin-bottom:14px;max-height:45vh;overflow:auto}
+#hold .hb{position:relative;overflow:hidden;width:100%;min-height:52px;background:var(--danger)}
+#hold .hb i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35)}
+#hold .hb span{position:relative}
 /* ===== OBDnoPRO 02v63 UI layer: professional workshop layout ===== */
 :root{
   --ui-radius:14px;
@@ -255,9 +264,9 @@ h1{font-size:clamp(21px,2vw,27px);letter-spacing:.015em}
   background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.05);
 }
 .tabs button{
-  min-height:48px;border-radius:10px!important;
+  min-height:calc(48*var(--u));border-radius:10px!important;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
-  gap:2px;font-size:12px!important;font-weight:700;
+  gap:2px;font-size:calc(12*var(--u))!important;font-weight:700;
 }
 .tabs button::before{width:19px;height:19px;margin:0}
 .tabs button[aria-selected="true"]{
@@ -270,11 +279,11 @@ h1{font-size:clamp(21px,2vw,27px);letter-spacing:.015em}
   scrollbar-width:thin;
 }
 .subbar button{
-  min-height:38px;padding:7px 13px!important;border-radius:9px!important;
-  font-size:12px!important;font-weight:650;
+  min-height:calc(38*var(--u));padding:7px 13px!important;border-radius:9px!important;
+  font-size:calc(12*var(--u))!important;font-weight:650;
 }
 .subbar button:not(.on){background:var(--card)!important}
-h2{font-size:14px;letter-spacing:.035em;margin-top:20px}
+h2{font-size:calc(14*var(--u));letter-spacing:.035em;margin-top:20px}
 .panel-note{line-height:1.5;max-width:90ch}
 .row{gap:8px}
 .row button{min-height:40px}
@@ -293,7 +302,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .grid{gap:10px}
 .grid .card{min-width:0}
 .card.big{min-height:104px}
-.card.big b{font-size:clamp(30px,4vw,42px)}
+.card.big b{font-size:calc(40*var(--u))}
 #grid.bigg,#grid2.bigg{grid-template-columns:repeat(2,minmax(0,1fr))}
 #moreTiles{margin-top:10px}
 details{
@@ -322,20 +331,20 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
     z-index:45;margin:0;padding:6px;
     grid-template-columns:repeat(3,minmax(0,1fr));
     box-shadow:0 8px 28px rgba(0,0,0,.22);
-    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     background:color-mix(in srgb,var(--card) 92%,transparent);
   }
-  .tabs button{min-height:48px;font-size:11px!important}
+  .tabs button{min-height:calc(48*var(--u));font-size:calc(11*var(--u))!important}
   .tabs button::before{width:18px;height:18px}
-  #topbar{position:relative;top:auto}
+  #topbar{top:env(safe-area-inset-top,0px)}
   #topbar #sbar{flex:1 1 100%;order:1}
   #topbar #ctl{order:2;width:100%;display:flex}
   #topbar #ctl #bConn{flex:1}
   #status{font-size:13px}
-  .subbar{position:sticky;top:0;z-index:19;background:var(--bg)}
+  .subbar{position:sticky;top:calc(var(--sbh,0px) + env(safe-area-inset-top,0px));z-index:19;background:var(--bg)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid .card{padding:11px}
-  .card b{font-size:22px}
+  .card b{font-size:calc(22*var(--u))}
   .card.big{min-height:96px}
   .row button{flex:1 1 auto}
 }
@@ -406,7 +415,7 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
   apply();
   document.addEventListener('DOMContentLoaded',function(){
     apply();
-    var dg=document.getElementById('thDiag');if(dg)dg.textContent='theme: '+(get('thId')||'buds')+' · '+getComputedStyle(document.documentElement).getPropertyValue('--accent')+' · 02v62';
+    var dg=document.getElementById('thDiag');if(dg)dg.textContent='theme: '+(get('thId')||'buds')+' · '+getComputedStyle(document.documentElement).getPropertyValue('--accent')+' · 02v65';
     var row=document.getElementById('thRow');
     function mark(){var id=get('thId')||'buds';[].forEach.call(document.querySelectorAll('#thRow button'),function(b){b.classList.toggle('on',b.getAttribute('data-th')===id);});
       var c=document.getElementById('thColor');if(c)c.value=get('thAcc')||T[id].accent;
@@ -424,7 +433,7 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v62 · UI</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v65 · CORE</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="flags" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский" title="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div>
 <div id="carInfo" style="color:var(--muted);font-size:calc(13*var(--u));margin:0 0 calc(8*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
@@ -666,7 +675,7 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v62';
+const APP_VER = '02v65';
 (() => {
 'use strict';
 
@@ -675,7 +684,7 @@ const APP_VER = '02v62';
 const LANG_BASE = {
   noiseSum: 'Bus / power-supply codes (U10xx–U14xx): {n}', gwBtn: 'VAG gateway probe (read-only)', gwTask: 'Gateway probe', gwTitle: 'Gateway 710: component list search (22 04xx)', gwNeedCan11: 'Gateway probe needs CAN 11-bit. This car: {p}', gwNoResp: 'Gateway 710 did not answer 22 F197.', gwSummary: 'Done. Positive DIDs: {h}. Negative responses: {n}. Send this log.',
   modAbout: 'About module', modIdentTitle: 'Identification', modErrTitle: 'Errors', modClose: 'Close', modIdentBtn: 'Read identification', modNoIdent: 'Identification not read yet', modSys: 'System', modAddr: 'Address',
-  lang: 'en', rpmWarn: 'RPM warning zone, rpm', reportWwhNote: 'WWH-OBD: fault codes via UDS 19; modes 03/07/09/0A, freeze frame and readiness monitors are not available.', tabHelp: 'Help', helpTitle: 'Help', helpProtoText: 'Protocol support (ELM327 over BLE)\n• Standard OBD-II (modes 01, 02, 03, 04, 07, 09, 0A): CAN 11-bit and 29-bit (500 kbit/s), ISO 9141-2. Confirmed by logs: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: supported by the adapter, not verified in the app.\n• Module scan: CAN 11-bit (addresses 700–7FF) and CAN 29-bit (18DA<ECU>F1). Experimental K-Line/KWP scan (BMW-oriented addresses) when the link is ISO 9141 / KWP2000 — read-only, not K-Bus/I-Bus.\n• Module diagnostics (UDS over CAN): fault codes (19), identification and parameters (22), keep-alive (3E). Writing (2E) and risky commands need confirmation and a voltage check. Flashing and authentication (29, 34–38, 3D) are blocked, the app does not compute the seed/key (27), a ready-made frame can be sent.\n• WWH-OBD (ISO 27145, e.g. newer Mercedes): live data via UDS 22 F4xx, codes via 19 42, detected automatically; not verified on a vehicle.\n• Not supported: K-Bus/I-Bus body modules, CAN FD, DoIP.\n• Use the Protocol probe (Settings tab) to collect module replies for analysis: send the log.', helpAbout: 'OBDnoPRO 02v62. Data is stored in this browser only; remote view connects devices directly.', uiScale: 'Interface scale', uiScaleAuto: 'Auto', scanNeedCan11: 'Module scan works on CAN only (11 and 29 bit). This vehicle: {p}', statusScanningKline: 'K-Line/KWP scan (experimental)… up to 2–3 min, do not close the page.', klineScanNote: 'K-Line scan finished: {n} module(s). Experimental — only units answering on diagnostic K-Line (not K-Bus/I-Bus).', klineScanEmpty: 'No modules answered on K-Line. Typical causes: adapter does not support KWP headers, ignition off, or modules sit on K-Bus/I-Bus (not reachable via ELM327).', modRead: 'Read codes', modUnknown: 'Module', modClean: 'no codes', modCodes: 'codes: {n}', modNoResp: 'no response', modMore: 'More', modSelect: 'Select', tilesMore: 'More parameters', guMode: 'Head unit mode', clrMoving: 'Allow clearing codes while moving (this device only)', guAuto: 'Auto', guOn: 'On', guOff: 'Off', hNoData: 'The module did not answer. Check that the ignition is on.', hCanErr: 'CAN bus error. Check the connector and ignition.', hUnable: 'Cannot reach the control unit. Turn the ignition on and try again.', hBusInit: 'K-Line connection failed. Wait a few seconds and try again.', hNoResp: 'The adapter did not answer ({c}).', probeBtn: 'Protocol probe (read-only)', probeTask: 'Protocol probe', probeNeedCan: 'Probe needs a CAN protocol. This vehicle: {p}', udsOtherSum: 'Other supported codes, no fault ({n})', statusKlineWait: 'Waiting for the ECU session to close ({s} s)…', batteryBlock: 'Battery voltage cannot be verified: operation blocked.', udsRawNote: 'raw UDS code (format depends on the ECU)', profTitle: 'Profile', profNamePh: 'Your name (shown to the other side)', profId: 'Your ID: {id}', trustTitle: 'Trusted devices', trustNone: 'No trusted devices yet.', rmAuth: 'Verifying identity…', rmBadProof: 'Identity check failed', rmAskConn: '"{n}" ({id}) wants to connect. Allow?', rmAskHost: 'Connect to "{n}" ({id})?', rmRemember: 'Trust "{n}" next time (no prompt)?', rmWithWho: 'Connected: {n} ({id})', rmNoCrypto: 'Profiles need a secure context (https)', rmDeclined: 'Connection declined', connect: 'Connect adapter', demo: 'Demo', stop: 'Stop', refresh: '↻ Refresh link', rmTurnPh: 'TURN (optional): turn:host:3478|user|password', rmTitle: 'Remote view',
+  lang: 'en', rpmWarn: 'RPM warning zone, rpm', reportWwhNote: 'WWH-OBD: fault codes via UDS 19; modes 03/07/09/0A, freeze frame and readiness monitors are not available.', tabHelp: 'Help', helpTitle: 'Help', helpProtoText: 'Protocol support (ELM327 over BLE)\n• Standard OBD-II (modes 01, 02, 03, 04, 07, 09, 0A): CAN 11-bit and 29-bit (500 kbit/s), ISO 9141-2. Confirmed by logs: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: supported by the adapter, not verified in the app.\n• Module scan: CAN 11-bit (addresses 700–7FF) and CAN 29-bit (18DA<ECU>F1). Experimental K-Line/KWP scan (BMW-oriented addresses) when the link is ISO 9141 / KWP2000 — read-only, not K-Bus/I-Bus.\n• Module diagnostics (UDS over CAN): fault codes (19), identification and parameters (22), keep-alive (3E). Writing (2E) and risky commands need confirmation and a voltage check. Flashing and authentication (29, 34–38, 3D) are blocked, the app does not compute the seed/key (27), a ready-made frame can be sent.\n• WWH-OBD (ISO 27145, e.g. newer Mercedes): live data via UDS 22 F4xx, codes via 19 42, detected automatically; not verified on a vehicle.\n• Not supported: K-Bus/I-Bus body modules, CAN FD, DoIP.\n• Use the Protocol probe (Settings tab) to collect module replies for analysis: send the log.', helpAbout: 'OBDnoPRO 02v65. Data is stored in this browser only; remote view connects devices directly.', uiScale: 'Interface scale', uiScaleAuto: 'Auto', scanNeedCan11: 'Module scan works on CAN only (11 and 29 bit). This vehicle: {p}', statusScanningKline: 'K-Line/KWP scan (experimental)… up to 2–3 min, do not close the page.', klineScanNote: 'K-Line scan finished: {n} module(s). Experimental — only units answering on diagnostic K-Line (not K-Bus/I-Bus).', klineScanEmpty: 'No modules answered on K-Line. Typical causes: adapter does not support KWP headers, ignition off, or modules sit on K-Bus/I-Bus (not reachable via ELM327).', modRead: 'Read codes', modUnknown: 'Module', modClean: 'no codes', modCodes: 'codes: {n}', modNoResp: 'no response', modMore: 'More', modSelect: 'Select', tilesMore: 'More parameters', guMode: 'Head unit mode', clrMoving: 'Allow clearing codes while moving (this device only)', guAuto: 'Auto', guOn: 'On', guOff: 'Off', hNoData: 'The module did not answer. Check that the ignition is on.', hCanErr: 'CAN bus error. Check the connector and ignition.', hUnable: 'Cannot reach the control unit. Turn the ignition on and try again.', hBusInit: 'K-Line connection failed. Wait a few seconds and try again.', hNoResp: 'The adapter did not answer ({c}).', probeBtn: 'Protocol probe (read-only)', probeTask: 'Protocol probe', probeNeedCan: 'Probe needs a CAN protocol. This vehicle: {p}', udsOtherSum: 'Other supported codes, no fault ({n})', statusKlineWait: 'Waiting for the ECU session to close ({s} s)…', batteryBlock: 'Battery voltage cannot be verified: operation blocked.', udsRawNote: 'raw UDS code (format depends on the ECU)', profTitle: 'Profile', profNamePh: 'Your name (shown to the other side)', profId: 'Your ID: {id}', trustTitle: 'Trusted devices', trustNone: 'No trusted devices yet.', rmAuth: 'Verifying identity…', rmBadProof: 'Identity check failed', rmAskConn: '"{n}" ({id}) wants to connect. Allow?', rmAskHost: 'Connect to "{n}" ({id})?', rmRemember: 'Trust "{n}" next time (no prompt)?', rmWithWho: 'Connected: {n} ({id})', rmNoCrypto: 'Profiles need a secure context (https)', rmDeclined: 'Connection declined', connect: 'Connect adapter', demo: 'Demo', stop: 'Stop', refresh: '↻ Refresh link', rmTurnPh: 'TURN (optional): turn:host:3478|user|password', rmTitle: 'Remote view',
   rmNote: 'Direct encrypted (WebRTC) connection between two browsers; a public PeerJS server is used only to set it up. The viewer sees live data and can read codes; clearing codes needs confirmation from the car owner.',
   rmHost: 'Share (I am in the car)', rmView: 'Watch (I am at the computer)', rmOff: 'Disconnect',
   rmCopy: 'Copy', rmShare: 'Send', rmGo: 'Continue',
@@ -895,7 +904,7 @@ const LANG_BASE = {
 const LANG_RU = {
   noiseSum: 'Ошибки шины и питания (U10xx–U14xx): {n}', gwBtn: 'Зонд шлюза VAG (только чтение)', gwTask: 'Зонд шлюза', gwTitle: 'Шлюз 710: поиск списка компонентов (22 04xx)', gwNeedCan11: 'Зонд шлюза нужен для CAN 11 бит. У этой машины: {p}', gwNoResp: 'Шлюз 710 не ответил на 22 F197.', gwSummary: 'Готово. Положительные DID: {h}. Отрицательных ответов: {n}. Пришлите этот лог.',
   modAbout: 'О блоке', modIdentTitle: 'Идентификация', modErrTitle: 'Ошибки', modClose: 'Закрыть', modIdentBtn: 'Считать идентификацию', modNoIdent: 'Идентификация ещё не считана', modSys: 'Система', modAddr: 'Адрес',
-  lang: 'ru', rpmWarn: 'Красная зона оборотов, об/мин', reportWwhNote: 'WWH-OBD: ошибки читаются через UDS 19; режимы 03/07/09/0A, стоп-кадр и мониторы готовности недоступны.', tabHelp: 'Справка', helpTitle: 'Справка', helpProtoText: 'Поддержка протоколов (ELM327 по BLE)\n• Стандартный OBD-II (режимы 01, 02, 03, 04, 07, 09, 0A): CAN 11 бит и 29 бит (500 кбит/с), ISO 9141-2. Подтверждено логами: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: поддерживаются адаптером, в приложении не проверялись.\n• Поиск блоков: CAN 11 бит (адреса 700–7FF) и CAN 29 бит (18DA<блок>F1). Экспериментальный скан K-Line/KWP (адреса в стиле BMW) при связи ISO 9141 / KWP2000 — только чтение, не K-Bus/I-Bus.\n• Диагностика блоков (UDS по CAN): ошибки (19), идентификация и параметры (22), поддержка связи (3E). Запись (2E) и опасные команды — только с подтверждением и проверкой напряжения. Прошивка и авторизация (29, 34–38, 3D) заблокированы, ключ доступа (27) приложение не вычисляет, готовый кадр отправить можно.\n• WWH-OBD (ISO 27145, например новые Mercedes): данные через UDS 22 F4xx, коды через 19 42, определяется автоматически; на машине не проверено.\n• Не поддерживается: кузовные блоки на K-Bus/I-Bus, KWP/TP 2.0 по CAN (старые модули VAG), CAN FD, DoIP.\n• «Зонд протокола» (вкладка «Настройки») собирает ответы блока для анализа: пришлите лог.', helpAbout: 'OBDnoPRO 02v62. Данные хранятся только в браузере этого устройства; удалённый просмотр соединяет устройства напрямую.', uiScale: 'Масштаб интерфейса', uiScaleAuto: 'Авто', scanNeedCan11: 'Поиск блоков работает только на CAN (11 и 29 бит). У этой машины: {p}', statusScanningKline: 'Скан K-Line/KWP (эксперимент)… до 2–3 мин, страницу не закрывайте.', klineScanNote: 'Скан K-Line завершён: блоков {n}. Эксперимент — только блоки, отвечающие по диагностической K-Line (не K-Bus/I-Bus).', klineScanEmpty: 'Ни один блок не ответил по K-Line. Частые причины: адаптер не умеет заголовки KWP, выключено зажигание, или блоки сидят на K-Bus/I-Bus (через ELM327 недоступны).', modRead: 'Читать коды', modUnknown: 'Блок', modClean: 'ошибок нет', modCodes: 'ошибок: {n}', modNoResp: 'нет ответа', modMore: 'Ещё', modSelect: 'Выбрать', tilesMore: 'Ещё параметры', guMode: 'Режим ГУ', clrMoving: 'Разрешить стирание кодов в движении (только на этом устройстве)', guAuto: 'Авто', guOn: 'Вкл', guOff: 'Выкл', hNoData: 'Блок не ответил. Проверьте, что зажигание включено.', hCanErr: 'Ошибка шины CAN. Проверьте разъём и зажигание.', hUnable: 'Не удаётся связаться с блоком управления. Включите зажигание и повторите.', hBusInit: 'Не удалось установить связь по K-Line. Подождите несколько секунд и повторите.', hNoResp: 'Адаптер не ответил ({c}).', probeBtn: 'Зонд протокола (только чтение)', probeTask: 'Зонд протокола', probeNeedCan: 'Зонд нужен для CAN-протоколов. У этой машины: {p}', udsOtherSum: 'Прочие поддерживаемые коды без отказа ({n})', statusKlineWait: 'Ждём завершения сеанса блока ({s} с)…', batteryBlock: 'Напряжение не удалось проверить: операция заблокирована.', udsRawNote: 'сырой UDS-код (формат зависит от блока)', profTitle: 'Профиль', profNamePh: 'Ваше имя (видит вторая сторона)', profId: 'Ваш ID: {id}', trustTitle: 'Доверенные устройства', trustNone: 'Доверенных пока нет.', rmAuth: 'Проверка личности…', rmBadProof: 'Не удалось подтвердить личность', rmAskConn: '«{n}» ({id}) хочет подключиться. Разрешить?', rmAskHost: 'Подключиться к «{n}» ({id})?', rmRemember: 'Доверять «{n}» в дальнейшем (без вопроса)?', rmWithWho: 'Подключено: {n} ({id})', rmNoCrypto: 'Для профилей нужен защищённый контекст (https)', rmDeclined: 'Подключение отклонено', connect: 'Подключить адаптер', demo: 'Демо', stop: 'Остановить', refresh: '↻ Обновить связь', rmTurnPh: 'TURN (необязательно): turn:host:3478|логин|пароль',
+  lang: 'ru', rpmWarn: 'Красная зона оборотов, об/мин', reportWwhNote: 'WWH-OBD: ошибки читаются через UDS 19; режимы 03/07/09/0A, стоп-кадр и мониторы готовности недоступны.', tabHelp: 'Справка', helpTitle: 'Справка', helpProtoText: 'Поддержка протоколов (ELM327 по BLE)\n• Стандартный OBD-II (режимы 01, 02, 03, 04, 07, 09, 0A): CAN 11 бит и 29 бит (500 кбит/с), ISO 9141-2. Подтверждено логами: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: поддерживаются адаптером, в приложении не проверялись.\n• Поиск блоков: CAN 11 бит (адреса 700–7FF) и CAN 29 бит (18DA<блок>F1). Экспериментальный скан K-Line/KWP (адреса в стиле BMW) при связи ISO 9141 / KWP2000 — только чтение, не K-Bus/I-Bus.\n• Диагностика блоков (UDS по CAN): ошибки (19), идентификация и параметры (22), поддержка связи (3E). Запись (2E) и опасные команды — только с подтверждением и проверкой напряжения. Прошивка и авторизация (29, 34–38, 3D) заблокированы, ключ доступа (27) приложение не вычисляет, готовый кадр отправить можно.\n• WWH-OBD (ISO 27145, например новые Mercedes): данные через UDS 22 F4xx, коды через 19 42, определяется автоматически; на машине не проверено.\n• Не поддерживается: кузовные блоки на K-Bus/I-Bus, KWP/TP 2.0 по CAN (старые модули VAG), CAN FD, DoIP.\n• «Зонд протокола» (вкладка «Настройки») собирает ответы блока для анализа: пришлите лог.', helpAbout: 'OBDnoPRO 02v65. Данные хранятся только в браузере этого устройства; удалённый просмотр соединяет устройства напрямую.', uiScale: 'Масштаб интерфейса', uiScaleAuto: 'Авто', scanNeedCan11: 'Поиск блоков работает только на CAN (11 и 29 бит). У этой машины: {p}', statusScanningKline: 'Скан K-Line/KWP (эксперимент)… до 2–3 мин, страницу не закрывайте.', klineScanNote: 'Скан K-Line завершён: блоков {n}. Эксперимент — только блоки, отвечающие по диагностической K-Line (не K-Bus/I-Bus).', klineScanEmpty: 'Ни один блок не ответил по K-Line. Частые причины: адаптер не умеет заголовки KWP, выключено зажигание, или блоки сидят на K-Bus/I-Bus (через ELM327 недоступны).', modRead: 'Читать коды', modUnknown: 'Блок', modClean: 'ошибок нет', modCodes: 'ошибок: {n}', modNoResp: 'нет ответа', modMore: 'Ещё', modSelect: 'Выбрать', tilesMore: 'Ещё параметры', guMode: 'Режим ГУ', clrMoving: 'Разрешить стирание кодов в движении (только на этом устройстве)', guAuto: 'Авто', guOn: 'Вкл', guOff: 'Выкл', hNoData: 'Блок не ответил. Проверьте, что зажигание включено.', hCanErr: 'Ошибка шины CAN. Проверьте разъём и зажигание.', hUnable: 'Не удаётся связаться с блоком управления. Включите зажигание и повторите.', hBusInit: 'Не удалось установить связь по K-Line. Подождите несколько секунд и повторите.', hNoResp: 'Адаптер не ответил ({c}).', probeBtn: 'Зонд протокола (только чтение)', probeTask: 'Зонд протокола', probeNeedCan: 'Зонд нужен для CAN-протоколов. У этой машины: {p}', udsOtherSum: 'Прочие поддерживаемые коды без отказа ({n})', statusKlineWait: 'Ждём завершения сеанса блока ({s} с)…', batteryBlock: 'Напряжение не удалось проверить: операция заблокирована.', udsRawNote: 'сырой UDS-код (формат зависит от блока)', profTitle: 'Профиль', profNamePh: 'Ваше имя (видит вторая сторона)', profId: 'Ваш ID: {id}', trustTitle: 'Доверенные устройства', trustNone: 'Доверенных пока нет.', rmAuth: 'Проверка личности…', rmBadProof: 'Не удалось подтвердить личность', rmAskConn: '«{n}» ({id}) хочет подключиться. Разрешить?', rmAskHost: 'Подключиться к «{n}» ({id})?', rmRemember: 'Доверять «{n}» в дальнейшем (без вопроса)?', rmWithWho: 'Подключено: {n} ({id})', rmNoCrypto: 'Для профилей нужен защищённый контекст (https)', rmDeclined: 'Подключение отклонено', connect: 'Подключить адаптер', demo: 'Демо', stop: 'Остановить', refresh: '↻ Обновить связь', rmTurnPh: 'TURN (необязательно): turn:host:3478|логин|пароль',
   rmTitle: 'Удалённый просмотр',
   rmNote: 'Прямое шифрованное (WebRTC) соединение между браузерами; публичный сервер PeerJS нужен только для установки связи. Наблюдатель видит параметры и читает коды; стирание кодов — только с подтверждения владельца.',
   rmHost: 'Раздать (я в машине)', rmView: 'Наблюдать (я за компьютером)', rmOff: 'Отключить',
@@ -1612,11 +1621,52 @@ function onData(e) {
   }
 }
 
+// v64 CORE: ELM327 is a single-command transport. Never allow overlapping
+// writes/response waiters; invalidate queued work whenever the GATT session changes.
+let txQueue = Promise.resolve(), txEpoch = 0, txTicket = 0;
+function invalidateTransport(reason) {
+  txEpoch++;
+  buf = '';
+  if (pending) {
+    const p = pending; pending = null;
+    clearTimeout(p.t);
+    try { p.rej(new Error(reason || 'obd:disconnected')); } catch (e) {}
+  }
+}
+async function drainLine() { // v65: после таймаута шлём пустой CR и ждём '>' — запоздалый кадр не попадёт на следующую команду
+  try {
+    if (!wch) return; buf = ''; const d = new TextEncoder().encode('\r');
+    if (wch.properties.writeWithoutResponse) await wch.writeValueWithoutResponse(d); else await wch.writeValue(d);
+    const t0 = performance.now(); while (performance.now() - t0 < 900 && !/>/.test(buf)) await sleep(60);
+  } catch (e) {} buf = '';
+}
 function send0(cmd, to = 5000) {
+  const epoch = txEpoch, ticket = ++txTicket;
+  const execute = () => {
+    if (epoch !== txEpoch) throw new Error('obd:disconnected; queued command cancelled: ' + cmd);
+    return send0Unlocked(cmd, to, epoch, ticket);
+  };
+  const job = txQueue.then(execute, execute).catch(async e => { if (/obd:no response/.test(errText(e)) && epoch === txEpoch) await drainLine(); throw e; });
+  txQueue = job.catch(() => {});
+  return job;
+}
+function send0Unlocked(cmd, to, epoch, ticket) {
   return new Promise((res, rej) => {
+    if (epoch !== txEpoch) { rej(new Error('obd:disconnected')); return; }
+    if (!wch || !nch) { rej(new Error('obd:no GATT channel')); return; }
     buf = '';
-    const tm = setTimeout(() => { pending = null; rej(new Error('obd:no response to ' + cmd)); }, to), t0 = performance.now();
-    pending = {res: v => { const dt = performance.now() - t0; lat = lat ? lat * 0.8 + dt * 0.2 : dt; res(v); }, rej, t: tm};
+    const t0 = performance.now();
+    const slot = {
+      id: ticket, epoch,
+      res: v => { const dt = performance.now() - t0; lat = lat ? lat * 0.8 + dt * 0.2 : dt; res(v); },
+      rej,
+      t: null
+    };
+    slot.t = setTimeout(() => {
+      if (pending === slot) pending = null;
+      rej(new Error('obd:no response to ' + cmd));
+    }, to);
+    pending = slot;
     const d = new TextEncoder().encode(cmd + '\r');
     log('> ' + cmd);
     (async () => {
@@ -1627,7 +1677,11 @@ function send0(cmd, to = 5000) {
         else if (wch.properties.writeWithoutResponse && wch.properties.write) await wch.writeValue(d);
         else throw e1;
       }
-    })().catch(e => { clearTimeout(tm); pending = null; rej(e); });
+    })().catch(e => {
+      clearTimeout(slot.t);
+      if (pending === slot) pending = null;
+      rej(e);
+    });
   });
 }
 const gattErr = e => /NotSupported|NetworkError|InvalidState|GATT|NotFound/i.test(errText(e)) && !/obd:/.test(errText(e));
@@ -1636,16 +1690,36 @@ async function dropGatt() {
   try { if (dev && dev.gatt && dev.gatt.connected) dev.gatt.disconnect(); } catch (e) {}
   await sleep(900); softDisc = false;
 }
-async function hardReset() { log('GATT: full reset'); await dropGatt(); await openGatt(); }
+async function hardReset() { log('GATT: full reset'); invalidateTransport('obd:transport reset'); await dropGatt(); await openGatt(); }
 async function send(cmd, to = 5000) {
   if (/^ATSH/i.test(cmd)) curHdr = cmd.slice(4).toUpperCase();
   const hc = /^[0-9A-Fa-f]{2,}$/.test(cmd) ? cmd.toUpperCase() : '', cls = hc ? cmdClass(hc) : 'other';
-  if (cls === 'other') return sendRaw(cmd, to);
   const rec = {ts: Date.now(), vin: car.vin || '', car: [(vehRec() || {}).name, car.mk].filter(Boolean).join(' '), hdr: curHdr, cmd: hc, cls, v: volt != null ? Math.round(volt * 10) / 10 : null};
+  // Safety Manager: these services are intentionally unsupported/blocked and
+  // must not be reachable through alternate UI paths or direct send() calls.
+  if (cls === 'block') {
+    log('safety: blocked service ' + hc);
+    if (!demo) auditAdd(Object.assign(rec, {blocked: 1, res: 'BLOCKED'}));
+    throw new Error('obd:blocked service ' + hc.slice(0, 2));
+  }
+  // Experimental services require explicit opt-in regardless of the caller.
+  if (cls === 'exp' && !expOn()) {
+    log('safety: experimental service blocked ' + hc);
+    if (!demo) auditAdd(Object.assign(rec, {blocked: 1, res: 'EXPERIMENTAL_DISABLED'}));
+    throw new Error('obd:experimental service disabled');
+  }
+  if (cls === 'other') return sendRaw(cmd, to);
   if (roMode) { // безопасное чтение: всё, что стирает/пишет/меняет сессию, не уходит в адаптер
     log('read-only: blocked ' + hc); status(t('roBlocked'));
     if (!demo) auditAdd(Object.assign(rec, {ro: 1, res: ''}));
     return ['7F' + hc.slice(0, 2) + '22'];
+  }
+  // Final safety gate: direct send(), profiles and alternate UI routes cannot
+  // bypass stationary-vehicle and battery checks for clears/experimental writes.
+  if ((cls === 'clear' || cls === 'exp') && !demo && !(await clearGate())) {
+    log('safety: gate rejected ' + hc);
+    if (!demo) auditAdd(Object.assign(rec, {blocked: 1, res: 'SAFETY_GATE'}));
+    throw new Error('obd:safety gate blocked ' + cls);
   }
   let res, err;
   try { res = await sendRaw(cmd, to); } catch (e) { err = e; }
@@ -1653,12 +1727,23 @@ async function send(cmd, to = 5000) {
   if (err) throw err;
   return res;
 }
+function transportRetrySafe(cmd) {
+  const compact = String(cmd || '').replace(/[\s,:]/g, '').toUpperCase();
+  if (!/^[0-9A-F]{2,}$/.test(compact)) return true; // ELM AT configuration commands do not execute ECU routines.
+  // Retry only read-oriented diagnostic services. Never replay session changes,
+  // security access, writes, clears, routines, resets or actuator commands.
+  return ['01', '03', '07', '09', '0A', '19', '1A', '21', '22', '23', '24', '3E'].includes(compact.slice(0, 2));
+}
 async function sendRaw(cmd, to = 5000) {
   if (demo) return fake(cmd);
   try { return await send0(cmd, to); }
   catch (e) {
     if (!gattErr(e) || !dev || userStop) throw e;
-    log('! ' + errText(e) + ' → reconnecting GATT and retrying'); setConn('wait', 'statusConn');
+    if (!transportRetrySafe(cmd)) {
+      log('! GATT failed during non-repeatable command; outcome is uncertain; NOT retrying: ' + cmd);
+      throw new Error('obd:uncertain outcome; command not retried: ' + cmd);
+    }
+    log('! ' + errText(e) + ' → reconnecting GATT; retry allowed for read-only command'); setConn('wait', 'statusConn');
     await hardReset(); return await send0(cmd, to);
   }
 }
@@ -1915,6 +2000,21 @@ async function readModCodes(m) {
   }
   return null;
 }
+function holdConfirm(msg) { // v65: опасное действие подтверждается удержанием кнопки 1 с
+  return new Promise(res => {
+    const o = document.createElement('div'); o.id = 'hold';
+    o.innerHTML = '<div class="box"><div class="msg"></div><button class="hb danger"><i></i><span>Удерживайте / Hold</span></button><button class="sec" style="width:100%;margin-top:8px">✕</button></div>';
+    o.querySelector('.msg').textContent = msg; document.body.appendChild(o);
+    const hb = o.querySelector('.hb'), bar = hb.querySelector('i'); let tm = null;
+    const done = v => { clearTimeout(tm); o.remove(); res(v); };
+    const stop = () => { clearTimeout(tm); tm = null; bar.style.transition = 'width .15s'; bar.style.width = '0'; };
+    hb.onpointerdown = e => { e.preventDefault(); bar.style.transition = 'width 1s linear'; bar.style.width = '100%'; tm = setTimeout(() => done(true), 1000); };
+    hb.onpointerup = hb.onpointerleave = hb.onpointercancel = stop; hb.oncontextmenu = e => e.preventDefault();
+    o.querySelector('.sec').onclick = () => done(false);
+  });
+}
+const sev = (el, c) => { if (el && el.classList) el.classList.add('sev', 'sev-' + c); return el; };
+const sevUds = e => { const st = parseInt(e.st, 16) || 0; return st & 0x01 ? 'r' : st & 0x04 ? 'y' : 'w'; };
 async function readDTC() {
   const box = $('#dtc');
   let out, pend = [], udsRows = [], who = {}, whoP = {}, drvRows = [], drvSilent = [], drvTotal = 0;
@@ -1978,9 +2078,9 @@ async function readDTC() {
   const drvN = drvRows.reduce((a, x) => a + x.rows.length, 0);
   if (!out.length && !pend.length && !udsRows.length && !drvN) box.textContent = t('noDtc');
   if (!out.length && (pend.length || udsRows.length || drvN)) { const h = document.createElement('div'); h.style.fontWeight = '600'; h.textContent = t('dtcNoConfirmed', {n: pend.length + udsRows.length + drvN}); box.appendChild(h); }
-  out.forEach(c => box.appendChild(dtcRow(c, who[c] && ecus.length > 1 ? 'ECU ' + who[c].join('/') : undefined)));
-  pend.forEach(c => box.appendChild(dtcRow(c, '🟡 ' + t('stPending') + (whoP[c] && ecus.length > 1 ? ' · ECU ' + whoP[c].join('/') : ''))));
-  udsRows.forEach(e => box.appendChild(withExt(e.obd ? dtcRow(e.obd, rowNote(e) + ' · ECU ' + e.ecu) : rawRow(e), e)));
+  out.forEach(c => box.appendChild(sev(dtcRow(c, who[c] && ecus.length > 1 ? 'ECU ' + who[c].join('/') : undefined), 'r')));
+  pend.forEach(c => box.appendChild(sev(dtcRow(c, '🟡 ' + t('stPending') + (whoP[c] && ecus.length > 1 ? ' · ECU ' + whoP[c].join('/') : '')), 'y')));
+  udsRows.forEach(e => box.appendChild(sev(withExt(e.obd ? dtcRow(e.obd, rowNote(e) + ' · ECU ' + e.ecu) : rawRow(e), e), sevUds(e))));
   drvRows.filter(x => x.rows.length).forEach(({m, rows}) => {
     const h = document.createElement('div'); h.style.cssText = 'font-weight:600;margin-top:8px'; h.textContent = (MODN[m.req] || m.autoName || m.req) + ' · ' + m.req; box.appendChild(h);
     appendRows(box, rows);
@@ -2016,14 +2116,7 @@ async function quickCan(gap = 800) {
   return '';
 }
 // Стирание в основном потоке: успехом считается только положительный ответ (44 / 54). 7F xx 78 — «ждите», запрос повторяется.
-async function clearSpeedGate() {
-  if (clrMoving()) return true;
-  try {
-    const sp = await bytes(0x0D, 3000);
-    if (sp && sp.length && sp[0] === 0) return true;
-  } catch (e) {}
-  status(t('rmMoving')); return false;
-}
+async function clearSpeedGate() { return true; } // v65: проверка скорости убрана по решению владельца, остаётся только напряжение
 async function clearAllCodes() {
   const cmd = wwh ? '14FFFF33' : '04', okPref = wwh ? '54' : '44';
   let widened = false, last = [];
@@ -2080,7 +2173,7 @@ async function clearAllMods() {
   const seenR = new Set(), list = foundMods.filter(m => !m.closed && !m.weak && !seenR.has(m.resp) && seenR.add(m.resp)), skipped = foundMods.length - list.length;
   if (!list.length) { status(t('noModules')); return; }
   if (!(await clearSpeedGate())) return;
-  if (!confirm(t('clearAllPrompt', {n: list.length, names: list.map(nm).join(', '), s: skipped}) + (list.some(isAirMod) ? '\n\n' + t('airClearWarn') : ''))) return;
+  if (!(await holdConfirm(t('clearAllPrompt', {n: list.length, names: list.map(nm).join(', '), s: skipped}) + (list.some(isAirMod) ? '\n\n' + t('airClearWarn') : '')))) return;
   runAct(async () => {
     if (!(await voltGate())) return;
     const lines = [];
@@ -2126,7 +2219,7 @@ async function clearUdsLeft() {
   const ids = lastUdsEcus.slice(); if (!ids.length) return;
   if (!(await clearSpeedGate())) return;
   const names = ids.map(id => (parseInt(id, 16) - 8).toString(16).toUpperCase());
-  if (!confirm(t('clearUdsPrompt', {m: names.join(', ')}))) return;
+  if (!(await holdConfirm(t('clearUdsPrompt', {m: names.join(', ')})))) return;
   runAct(async () => {
     const lines = [];
     for (let i = 0; i < ids.length && running && !taskCancel; i++) {
@@ -2244,7 +2337,7 @@ function modDialog(m, idx, title) {
     if (!running) { status(t('statusNoLink')); return; }
     if (roGuard()) return;
     if (!(await clearSpeedGate())) return;
-    if (!confirm(t('clearModulePrompt', {m: title, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : ''))) return;
+    if (!(await holdConfirm(t('clearModulePrompt', {m: title, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : '')))) return;
     runAct(async () => {
       outSel = '#mde' + idx;
       let msg = '';
@@ -4049,11 +4142,13 @@ async function voltFresh() {
   } catch (e) { if (/obd:disconnected|obd:refresh/.test(errText(e)) || gattErr(e)) throw e; }
   return null;
 }
+let vgOk = 0;
 async function voltGate() {
+  if (Date.now() - vgOk < 5000) return true;
   const v = await voltFresh();
   if (v === null) { bmOut(t('batteryBlock')); return false; }
   if (v < 12.0) { bmOut(t('batteryLow', {v: v.toFixed(1)})); return false; }
-  return true;
+  vgOk = Date.now(); return true;
 }
 const speedNow = () => { const h = hist['13'], e = h && h[h.length - 1]; return e && performance.now() - e[0] < 3000 ? e[1] : null; };
 async function chain(m, steps, title) {
@@ -4188,10 +4283,10 @@ function initBlocks() {
   $('#bmSel').onchange = () => { const m = bmOpts[$('#bmSel').value]; if (m) { $('#bmReq').value = m.req; $('#bmResp').value = m.resp; } clearAllBtnUI(); };
   $('#bmInfo').onclick = () => { const m = bmMod(); if (m) runAct(async () => { outSel = '#bmOut'; await udsInfo(m); }, true, t('identTask') + ' ' + m.req); };
   $('#bmDtc').onclick = () => { const m = bmMod(); if (m) runAct(async () => { outSel = '#bmOut'; await udsDTC(m, 'FF'); }, true, t('udsTask') + ' ' + m.req); };
-  $('#bmClr').onclick = () => {
+  $('#bmClr').onclick = async () => {
     if (roGuard()) return;
     const m = bmMod(); if (!m) return;
-    if (!confirm(t('clearModulePrompt', {m: MODN[m.req] || m.req, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : ''))) return;
+    if (!(await holdConfirm(t('clearModulePrompt', {m: MODN[m.req] || m.req, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : '')))) return;
     runAct(async () => { if (!(await clearGate())) return; await udsSetup(m); const cr = await clearAny(m); bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : '')); }, false, t('clearBlockDtc') + ' ' + m.req);
   };
   $('#bmRead').onclick = () => bmRead($('#bmDid').value);
@@ -5035,8 +5130,8 @@ async function openGatt() {
 async function waitVisibleAny() { while (pageHidden && !userStop) await sleep(400); }
 async function onDisc() {
   if (softDisc) return;
+  invalidateTransport('obd:disconnected');
   running = false; setConn('bad', 'statusIdle');
-  if (pending) { clearTimeout(pending.t); const p = pending; pending = null; try { p.rej(new Error('obd:disconnected')); } catch (e) {} }
   if (userStop || demo || reconnecting) { buttons(); status(t('statusAdapterDisconnected')); return; }
   reconnecting = true; buttons();
   for (let i = 1; i <= 40 && !userStop; i++) {
@@ -5222,9 +5317,9 @@ $('#bRead').onclick = () => {
   if (remote.role === 'viewer' && remote.dc) { taskShow(t('rmReadReq'), ''); rmSend({t: 'readDtc'}); return; }
   action = 'read';
 };
-$('#bClear').onclick = () => {
+$('#bClear').onclick = async () => {
   if (roGuard()) return;
-  if (!confirm(t('clearConfirmDtc2'))) return;
+  if (!(await holdConfirm(t('clearConfirmDtc2')))) return;
   if (remote.role === 'viewer' && remote.dc) { taskShow(t('rmClrReq'), ''); rmSend({t: 'clearDtc'}); return; }
   action = 'clear';
 };
