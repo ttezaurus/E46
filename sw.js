@@ -1,11 +1,11 @@
-const CACHE_NAME = 'obdnopro-02v67';
+const CACHE_NAME = 'obdnopro-02v69';
 const FILES_TO_CACHE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3000;
 
 self.addEventListener('install', e => {
   // один недоступный файл не должен ломать установку
   e.waitUntil(caches.open(CACHE_NAME).then(c => Promise.allSettled(FILES_TO_CACHE.map(f => c.add(f)))));
-  self.skipWaiting();
+  // v68: без self.skipWaiting() — новая версия включается только по кнопке «Обновить» (сообщение SKIP_WAITING)
 });
 
 self.addEventListener('activate', e => {
