@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v66 — CORE</title>
+<title>OBDnoPRO 02v67</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -376,6 +376,19 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+
+/* v67 */
+h1{margin:0 0 calc(2*var(--u))!important;font-size:calc(18*var(--u))!important}
+.subbar{flex-wrap:wrap!important;overflow-x:visible!important}
+body:not(.tbl) .grid .card .cv{display:block;position:relative}
+body:not(.tbl) .grid .card .cv b{display:block}
+body:not(.tbl) .grid .card .cv span{display:block;font-size:calc(11*var(--u));color:var(--muted);font-weight:500}
+body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
+.grid .card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar #ctl #bStop{flex:1}
+.grid .card small[id^=m]{font-size:calc(10*var(--u));letter-spacing:0;font-weight:500}
+#bRep:not(:disabled){background:var(--accent);color:var(--acc-text,#fff)}
+@media(max-width:799px){main{padding-bottom:calc(120*var(--u) + var(--nav-lift,0px) + env(safe-area-inset-bottom,0px))}}
 </style>
  <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1c69d4">
@@ -435,36 +448,34 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v66 · CORE</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
-<div id="flags" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский" title="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div>
-<div id="carInfo" style="color:var(--muted);font-size:calc(13*var(--u));margin:0 0 calc(8*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v67</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
 <div class="row" id="ctl">
   <button id="bConn" data-i18n="connect">Подключить адаптер</button>
   <button id="bStop" class="danger" disabled style="display:none" data-i18n="stop">Остановить</button>
-  <button id="bMore" class="sec" type="button" aria-label="Ещё" title="Ещё">⋯</button>
+  <button id="bDemo" class="sec" data-i18n="demo">Демо</button>
+  <button id="bRefresh" class="sec" disabled style="display:none" data-i18n="refresh">↻ Обновить связь</button>
 </div>
 </div>
 <div id="status" data-i18n="statusIdle">Откройте страницу в браузере Bluefy и нажмите «Подключить адаптер».</div>
 <div id="alarm" style="display:none;background:var(--danger);color:#fff;padding:calc(10*var(--u));border-radius:calc(10*var(--u));margin-bottom:calc(10*var(--u))"></div>
-<div class="row" id="moreRow">
-  <button id="bDemo" class="sec" data-i18n="demo">Демо</button>
-  <button id="bRefresh" class="sec" disabled data-i18n="refresh">↻ Обновить связь</button>
-</div>
 <nav class="tabs" role="tablist" aria-label="Разделы приложения">
   <button type="button" class="tab-btn" data-tab="monitor" role="tab" aria-selected="true" data-i18n="tabMonitor">Монитор</button>
   <button type="button" class="tab-btn" data-tab="diagnostics" role="tab" aria-selected="false" data-i18n="tabDiag">Диагностика</button>
   <button type="button" class="tab-btn" data-tab="tools" role="tab" aria-selected="false" data-i18n="tabTools">Настройки</button>
 </nav>
 <section id="tab-monitor" class="tab-panel active" role="tabpanel">
-  <div class="row"><button id="bHud" class="sec" data-i18n="hud">HUD</button><button id="bPk" class="sec" data-i18n="resetPeaks">Сброс пиков</button><button id="bTg" class="sec" data-i18n="sendTg">📤 Поделиться</button></div>
-  <div class="row"><button id="bRec" class="sec" disabled data-i18n="recBtn">● Запись</button><button id="bCsv" class="sec" disabled data-i18n="saveCsv">Сохранить CSV</button><button id="bLog" class="sec" data-i18n="saveLog">Сохранить лог</button></div>
-  <div class="panel-note" data-i18n="recNote">CSV содержит выбранные параметры и временные отметки. Лог содержит обмен с адаптером.</div>
+  <div class="row"><button id="bHud" class="sec" data-i18n="hud">HUD</button><button id="bPk" class="sec" data-i18n="resetPeaks">Сброс пиков</button><button id="bRec" class="sec" disabled data-i18n="recBtn">● Запись</button></div>
   <div class="grid" id="grid"></div>
   <div id="moreTiles"><div class="grid" id="grid2" style="margin-top:calc(8*var(--u))"></div></div>
   <div id="rate" style="color:var(--muted);font-size:calc(12*var(--u));margin:calc(6*var(--u)) 0"></div>
   <details><summary data-i18n="pickParams">Выбор параметров</summary><div id="pick"></div></details>
+  <details><summary data-i18n="moreActs">Ещё: поделиться, CSV, лог</summary>
+    <div class="row"><button id="bTg" class="sec" data-i18n="sendTg">📤 Поделиться</button><button id="bCsv" class="sec" disabled data-i18n="saveCsv">Сохранить CSV</button><button id="bLog" class="sec" data-i18n="saveLog">Сохранить лог</button></div>
+    <div class="panel-note" data-i18n="recNote">CSV содержит выбранные параметры и временные отметки. Лог содержит обмен с адаптером.</div>
+  </details>
 </section>
 <section id="tab-trip" class="tab-panel" role="tabpanel">
   <h2 data-i18n="dragTitle">Разгон</h2>
@@ -486,9 +497,6 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
   </details>
 </section>
 <section id="tab-diagnostics" class="tab-panel" role="tabpanel">
-  <div class="row"><label><input type="checkbox" id="bmwExpCb"> <span data-i18n="bmwExp">BMW</span></label></div>
-  <div class="row"><button id="bBmwK" type="button">BMW KWP: коды DDE по K-line (эксперимент; на E46/E83 не работает)</button></div>
-  <pre id="bmwOut" style="white-space:pre-wrap;font-size:12px"></pre>
   <h2 data-i18n="dtcTitle">Ошибки OBD-II</h2>
   <div class="row"><button id="bRead" class="sec" disabled data-i18n="readDtc">Прочитать коды</button><button id="bClear" class="danger" disabled data-i18n="clearDtc">Стереть коды</button></div>
   <div id="dtc"></div>
@@ -505,6 +513,37 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
   <div class="row"><label><input type="checkbox" id="scanFast"> <span data-i18n="scanFast">Быстрый скан</span></label></div>
   <div class="row"><label><input type="checkbox" id="scanFull"> <span data-i18n="scanFull">Полный перебор адресов</span></label></div>
   <div id="mods"></div><div id="udsOut"></div>
+</section>
+<section id="tab-ddata" class="tab-panel" role="tabpanel">
+  <h2 data-i18n="reportTitle">Отчёт автомобиля</h2>
+  <div class="row"><input id="odo" type="number" data-i18n="odoPh" placeholder="Одометр, км (вручную)"><button id="bRep" disabled data-i18n="makeReport">Создать отчёт</button></div>
+  <div id="repMore" style="display:none">
+    <div class="row"><button id="bRepS" class="sec" data-i18n="saveReport">Сохранить отчёт</button><button id="bPrint" class="sec" data-i18n="printReport">Печать / PDF</button></div>
+    <div class="row"><button id="bRepClient" class="sec" type="button" data-i18n="repClient">Для клиента (печать / PDF)</button><button id="bRepFull" class="sec" type="button" data-i18n="repFull">Полный отчёт (файл)</button></div>
+    <div class="row"><input id="svcName" data-i18n="repSvcName" placeholder="Название сервиса"><input id="svcInfo" data-i18n="repSvcInfo" placeholder="Адрес / контакты"></div>
+    <div class="row"><label><input type="checkbox" id="repHideVin"> <span data-i18n="repHideVin">Скрыть VIN в отчёте для клиента</span></label></div>
+    <textarea id="repComment" rows="3" style="width:100%" data-i18n="repCommentPh" placeholder="Комментарий мастера / рекомендации (в отчёт для клиента)"></textarea>
+  </div>
+  <div id="report"></div><div id="clientRep"></div>
+  <h2 data-i18n="connHistTitle">История подключений</h2>
+  <div class="panel-note" data-i18n="connHistNote"></div>
+  <div id="connList"></div><pre id="connView" style="white-space:pre-wrap;font-size:12px"></pre>
+  <div class="row"><button id="connAll" class="sec" data-i18n="connSaveAll">Сохранить всё</button><button id="connClr" class="sec" data-i18n="clear">Очистить</button></div>
+  <h2 data-i18n="repHistTitle">История отчётов</h2><div id="repHist"></div><pre id="repDiff"></pre>
+  <h2 data-i18n="copies">Копии параметров</h2>
+  <div class="panel-note" data-i18n="copiesNote">Каждое успешное чтение параметра сохраняется здесь автоматически: это резервная копия перед любыми изменениями.</div>
+  <div class="row"><button id="bmCsv" class="sec" data-i18n="exportCsv">Экспорт CSV</button><button id="bmCopClr" class="sec" data-i18n="clear">Очистить</button></div>
+  <div id="bmCopies"></div>
+  <details><summary data-i18n="vehGarage">Сохранённые автомобили</summary>
+  <div id="garage"></div>
+</details>
+  <details><summary data-i18n="auditTitle">Журнал действий</summary>
+  <div class="panel-note" data-i18n="auditNote"></div>
+  <div class="row"><button id="auExp" class="sec" data-i18n="auditExp">Экспорт CSV</button><button id="auClr" class="sec" data-i18n="auditClr">Очистить журнал</button></div>
+  <div id="auditList"></div>
+</details>
+</section>
+<section id="tab-blocks" class="tab-panel" role="tabpanel">
   <h2>Скан DID с эталоном (только чтение)</h2>
   <div class="row"><input id="dsReq" value="7E0" size="4"> <input id="dsResp" value="7E8" size="4"> <input id="dsFrom" value="F400" size="5"> <input id="dsTo" value="F4FF" size="5"> <button id="dsGo" type="button">Скан</button> <button id="dsStop" type="button">Стоп</button></div>
   <textarea id="dsRef" rows="6" style="width:100%">Напряжение клеммы 30 В=11.74
@@ -545,30 +584,6 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
     <div class="row"><input id="etQ" data-i18n="etPh" placeholder="адрес или название" autocapitalize="characters"></div>
     <div id="etOut"></div>
   </details>
-</section>
-<section id="tab-ddata" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="reportTitle">Отчёт автомобиля</h2><div>
-    <div class="row" style="margin-top:calc(8*var(--u))"><input id="odo" type="number" data-i18n="odoPh" placeholder="Одометр, км (вручную)"><button id="bRep" class="sec" disabled data-i18n="buildReport">Собрать отчёт</button><button id="bRepS" class="sec" data-i18n="saveReport">Сохранить отчёт</button></div>
-    <div class="row"><button id="bPrint" class="sec" data-i18n="printReport">Печать / PDF</button></div>
-    <div class="row"><button id="bRepClient" class="sec" type="button" data-i18n="repClient">Для клиента (печать / PDF)</button><button id="bRepFull" class="sec" type="button" data-i18n="repFull">Полный отчёт (файл)</button></div>
-    <div class="row"><input id="svcName" data-i18n="repSvcName" placeholder="Название сервиса"><input id="svcInfo" data-i18n="repSvcInfo" placeholder="Адрес / контакты"></div>
-    <div class="row"><label><input type="checkbox" id="repHideVin"> <span data-i18n="repHideVin">Скрыть VIN в отчёте для клиента</span></label></div>
-    <textarea id="repComment" rows="3" style="width:100%" data-i18n="repCommentPh" placeholder="Комментарий мастера / рекомендации (в отчёт для клиента)"></textarea>
-    <div id="report"></div><div id="clientRep"></div>
-    <h2 data-i18n="repHistTitle">История отчётов</h2><div id="repHist"></div><pre id="repDiff"></pre>
-  </div>
-  <h2 data-i18n="copies">Копии параметров</h2>
-  <div class="panel-note" data-i18n="copiesNote">Каждое успешное чтение параметра сохраняется здесь автоматически: это резервная копия перед любыми изменениями.</div>
-  <div class="row"><button id="bmCsv" class="sec" data-i18n="exportCsv">Экспорт CSV</button><button id="bmCopClr" class="sec" data-i18n="clear">Очистить</button></div>
-  <div id="bmCopies"></div>
-</section>
-<section id="tab-blocks" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="profiles">Профили машин</h2>
-  <div class="panel-note" data-i18n="profilesNote">Профиль (JSON) описывает блоки, параметры и процедуры конкретной модели. Свои данные добавляете вы сами.</div>
-  <div class="row"><select id="prSel" style="flex:1;min-width:0"></select><button id="prEx" class="sec" data-i18n="example">Пример</button><button id="prDel" class="sec" data-i18n="delete">Удалить</button></div>
-  <div class="row"><input type="file" id="prFile" accept=".json,application/json"><button id="prAddT" class="sec" data-i18n="addFromText">Добавить из текста</button></div>
-  <textarea id="prTxt" data-i18n="prPh" placeholder="Вставьте JSON профиля"></textarea>
-  <div id="prView" style="margin-top:calc(8*var(--u))"></div>
   <h2 data-i18n="serviceMenu">Сервисное меню</h2>
   <div class="panel-note" data-i18n="serviceNote">Процедуры из ваших профилей, сгруппированные по назначению: сервисные сбросы, прокачка, тесты исполнительных механизмов, адаптации. Готовых процедур под конкретные машины в приложении нет: их добавляют вы по документации.</div>
   <div id="svcMenu"></div>
@@ -593,33 +608,18 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
 </section>
 <section id="tab-tools" class="tab-panel" role="tabpanel">
   <div id="toolsMain">
-  <h2 data-i18n="thTitle">Оформление</h2>
-  <div class="row" id="thRow"><button type="button" class="sec" data-th="buds" data-i18n="thBuds">BUDS</button><button type="button" class="sec" data-th="a76" data-i18n="thA76">A76 Tiefseeblau</button><button type="button" class="sec" data-th="classic" data-i18n="thClassic">Классика</button><button type="button" class="sec" data-th="graphite" data-i18n="thGraphite">Графит</button><button type="button" class="sec" data-th="light" data-i18n="thLight">Светлая</button></div>
-  <div class="row"><label class="thc"><span data-i18n="thAccent">Свой акцент</span><input type="color" id="thColor" value="#3d7deb"></label><button type="button" id="thView" class="sec" data-i18n="thViewTbl">Параметры: таблица</button><button type="button" id="thReset" class="sec" data-i18n="thReset">Сбросить</button></div>
-  <div class="panel-note" id="thDiag"></div>
-  <div class="panel-note" data-i18n="thNote">Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.</div>
-  <h2 data-i18n="rmTitle">Удалённый просмотр</h2>
-  <div class="panel-note" data-i18n="rmNote"></div>
-  <div class="row"><button id="rmHost" class="sec" data-i18n="rmHost"></button><button id="rmView" class="sec" data-i18n="rmView"></button><button id="rmOff" class="sec" data-i18n="rmOff"></button></div>
-  <div id="rmBox" style="display:none"><div class="panel-note" id="rmStep"></div><textarea id="rmCode" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-    <div class="row" style="margin-top:calc(6*var(--u))"><button id="rmCopy" class="sec" data-i18n="rmCopy"></button><button id="rmShare" class="sec" data-i18n="rmShare"></button><button id="rmGo" class="sec" data-i18n="rmGo"></button></div></div>
-  <div class="panel-note" id="rmState"></div>
-  <div class="row"><input id="rmTurn" data-i18n="rmTurnPh" placeholder="TURN: turn:host:3478|user|pass" autocapitalize="off" autocomplete="off"></div>
+  <h2 data-i18n="langTitle">Язык</h2>
+  <div id="flags" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский" title="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div>
   <h2 data-i18n="profTitle">Профиль</h2>
   <div class="row"><input id="profName" data-i18n="profNamePh" placeholder="Ваше имя (видит вторая сторона)" autocomplete="off"></div>
   <div class="panel-note" id="profId"></div>
   <div class="panel-note" data-i18n="trustTitle">Доверенные устройства</div>
   <div id="trustList"></div>
-  <h2 data-i18n="dictTitle">Словарь ошибок</h2>
-  <div class="panel-note" data-i18n="dictNote">Свои расшифровки кодов поверх встроенных. Строки вида <code>P0123;Описание</code> (разделитель ; , или табуляция) или JSON {"P0123":"Описание"}. Используйте тексты, на которые у вас есть права.</div>
-  <textarea id="dcTxt" data-i18n="dictPh" placeholder="P0123;Датчик положения дросселя: высокий сигнал"></textarea>
-  <div class="row" style="margin-top:calc(6*var(--u))"><input type="file" id="dcFile" accept=".csv,.txt,.json"><button id="dcAdd" class="sec" data-i18n="add">Добавить</button><button id="dcClr" class="sec" data-i18n="clearDict">Очистить словарь</button></div>
-  <div class="panel-note" id="dcInfo"></div>
-  <div class="row"><button id="dcExp" class="sec" data-i18n="dictExport">Экспорт словаря</button></div>
-  <div class="row" style="margin-top:calc(10*var(--u)); background:var(--card); padding:calc(10*var(--u)); border-radius:calc(10*var(--u)); border:calc(1*var(--u)) solid var(--accent);">
-      <b style="width:100%; font-size:calc(14*var(--u)); margin-bottom:calc(5*var(--u));" data-i18n="importDb">Импорт большой базы ошибок (JSON)</b>
-      <input type="file" id="bigDtcFile" accept=".json,.txt,.ndjson,application/json,text/plain" style="flex:1; min-width:0;"><button id="bigDtcClr" class="sec" data-i18n="dbClr">Стереть базу</button>
-  </div>
+  <h2 data-i18n="thTitle">Оформление</h2>
+  <div class="row" id="thRow"><button type="button" class="sec" data-th="buds" data-i18n="thBuds">BUDS</button><button type="button" class="sec" data-th="a76" data-i18n="thA76">A76 Tiefseeblau</button><button type="button" class="sec" data-th="classic" data-i18n="thClassic">Классика</button><button type="button" class="sec" data-th="graphite" data-i18n="thGraphite">Графит</button><button type="button" class="sec" data-th="light" data-i18n="thLight">Светлая</button></div>
+  <div class="row"><label class="thc"><span data-i18n="thAccent">Свой акцент</span><input type="color" id="thColor" value="#3d7deb"></label><button type="button" id="thView" class="sec" data-i18n="thViewTbl">Параметры: таблица</button><button type="button" id="thReset" class="sec" data-i18n="thReset">Сбросить</button></div>
+  <div class="panel-note" id="thDiag"></div>
+  <div class="panel-note" data-i18n="thNote">Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.</div>
   <h2 data-i18n="adpTitle">Адаптер</h2>
   <div id="adpInfo" class="panel-note"></div>
   <div class="row"><label><input type="checkbox" id="adpAuto"> <span data-i18n="adpAutoLbl">Подключаться к запомненному адаптеру при запуске</span></label></div>
@@ -627,12 +627,6 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
   <h2 data-i18n="carTitle">Автомобиль</h2>
   <div class="row"><input id="carName" data-i18n="carNamePh" placeholder="Название авто (необязательно), например BMW E46 330d"></div>
   <div class="panel-note" data-i18n="carNote">Показывается вверху. Модель по OBD-II определить нельзя: из VIN берутся марка и примерный год, если ЭБУ отдаёт VIN.</div>
-  <h2 data-i18n="vehGarage">Сохранённые автомобили</h2>
-  <div id="garage"></div>
-  <h2 data-i18n="auditTitle">Журнал действий</h2>
-  <div class="panel-note" data-i18n="auditNote"></div>
-  <div class="row"><button id="auExp" class="sec" data-i18n="auditExp">Экспорт CSV</button><button id="auClr" class="sec" data-i18n="auditClr">Очистить журнал</button></div>
-  <div id="auditList"></div>
   <h2 data-i18n="hudTitle">HUD</h2>
   <div class="row"><input id="hudPad" type="number" inputmode="numeric" data-i18n="hudPadPh" placeholder="Отступ снизу, px (по умолч. 88)"></div>
   <div class="panel-note" data-i18n="hudNote">Отступ под нижнюю панель браузера Bluefy. Если HUD обрезается снизу — увеличьте, если снизу пусто — уменьшите.</div>
@@ -644,24 +638,63 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
     <input id="uiRange" type="range" min="80" max="220" step="10" style="flex:1;min-width:calc(120*var(--u))">
     <b id="uiVal"></b><button id="uiAuto" class="sec" data-i18n="uiScaleAuto">Авто</button>
   </div>
-  <div class="row" style="align-items:center">
-    <span data-i18n="minVLbl">Минимальное напряжение для стирания, В</span>
-    <input id="minV" type="number" inputmode="decimal" min="6" max="14" step="0.1" style="width:calc(90*var(--u))">
-  </div>
-  <label class="row" style="align-items:center;gap:8px"><input id="holdOpt" type="checkbox"> <span data-i18n="holdOptLbl">Подтверждать стирание удержанием кнопки</span></label>
-  <div class="row" style="align-items:center">
+      <div class="row" style="align-items:center">
     <span data-i18n="navLiftLbl">Приподнять нижнюю панель (Bluefy), px</span>
     <input id="navLift" type="range" min="0" max="80" step="8" style="flex:1;min-width:calc(100*var(--u))"><b id="navLiftVal"></b>
   </div>
-  <div class="row" style="align-items:center">
+        <div class="row" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
+  <details id="helpWrap"><summary data-i18n="helpTitle">Справка</summary>
+  <div class="panel-note" id="helpProto" data-i18n="helpProtoText" style="white-space:pre-line;font-size:calc(13*var(--u))"></div>
+  <div id="helpBody"></div>
+  <div class="panel-note" id="helpAbout" data-i18n="helpAbout"></div>
+  </details>
+  </div>
+</section>
+<section id="tab-dsetup" class="tab-panel" role="tabpanel">
+  <h2 data-i18n="setupTitle">Настройка диагностики</h2>
+<div class="row" style="align-items:center">
+    <span data-i18n="minVLbl">Минимальное напряжение для стирания, В</span>
+    <input id="minV" type="number" inputmode="decimal" min="6" max="14" step="0.1" style="width:calc(90*var(--u))">
+  </div>
+<label class="row" style="align-items:center;gap:8px"><input id="holdOpt" type="checkbox"> <span data-i18n="holdOptLbl">Подтверждать стирание удержанием кнопки</span></label>
+<div class="row" style="align-items:center">
     <span data-i18n="guMode">Режим ГУ</span>
     <select id="guSel"><option value="auto" data-i18n="guAuto">Авто</option><option value="on" data-i18n="guOn">Вкл</option><option value="off" data-i18n="guOff">Выкл</option></select>
   </div>
-  <div class="row"><label><input type="checkbox" id="roCb"> <span data-i18n="roMode">Безопасное чтение</span></label></div>
-  <div class="row"><label><input type="checkbox" id="clrMov"> <span data-i18n="clrMoving">Разрешить стирание кодов в движении</span></label></div>
-  <div class="row" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
-
+<div class="row"><label><input type="checkbox" id="roCb"> <span data-i18n="roMode">Безопасное чтение</span></label></div>
+<div class="row"><label><input type="checkbox" id="clrMov"> <span data-i18n="clrMoving">Разрешить стирание кодов в движении</span></label></div>
+  <h2 data-i18n="profiles">Профили машин</h2>
+  <div class="panel-note" data-i18n="profilesNote">Профиль (JSON) описывает блоки, параметры и процедуры конкретной модели. Свои данные добавляете вы сами.</div>
+  <div class="row"><select id="prSel" style="flex:1;min-width:0"></select><button id="prEx" class="sec" data-i18n="example">Пример</button><button id="prDel" class="sec" data-i18n="delete">Удалить</button></div>
+  <div class="row"><input type="file" id="prFile" accept=".json,application/json"><button id="prAddT" class="sec" data-i18n="addFromText">Добавить из текста</button></div>
+  <textarea id="prTxt" data-i18n="prPh" placeholder="Вставьте JSON профиля"></textarea>
+  <div id="prView" style="margin-top:calc(8*var(--u))"></div>
+  <details id="bmwDet"><summary data-i18n="bmwTitle">Эксперименты (BMW)</summary>
+  <div class="row"><label><input type="checkbox" id="bmwExpCb"> <span data-i18n="bmwExp">BMW</span></label></div>
+  <div class="row"><button id="bBmwK" type="button">BMW KWP: коды DDE по K-line (эксперимент; на E46/E83 не работает)</button></div>
+  <pre id="bmwOut" style="white-space:pre-wrap;font-size:12px"></pre>
+  </details>
+</section>
+<section id="tab-dict" class="tab-panel" role="tabpanel">
+  <h2 data-i18n="dictTitle">Словарь ошибок</h2>
+  <div class="panel-note" data-i18n="dictNote">Свои расшифровки кодов поверх встроенных. Строки вида <code>P0123;Описание</code> (разделитель ; , или табуляция) или JSON {"P0123":"Описание"}. Используйте тексты, на которые у вас есть права.</div>
+  <textarea id="dcTxt" data-i18n="dictPh" placeholder="P0123;Датчик положения дросселя: высокий сигнал"></textarea>
+  <div class="row" style="margin-top:calc(6*var(--u))"><input type="file" id="dcFile" accept=".csv,.txt,.json"><button id="dcAdd" class="sec" data-i18n="add">Добавить</button><button id="dcClr" class="sec" data-i18n="clearDict">Очистить словарь</button></div>
+  <div class="panel-note" id="dcInfo"></div>
+  <div class="row"><button id="dcExp" class="sec" data-i18n="dictExport">Экспорт словаря</button></div>
+  <div class="row" style="margin-top:calc(10*var(--u)); background:var(--card); padding:calc(10*var(--u)); border-radius:calc(10*var(--u)); border:calc(1*var(--u)) solid var(--accent);">
+      <b style="width:100%; font-size:calc(14*var(--u)); margin-bottom:calc(5*var(--u));" data-i18n="importDb">Импорт большой базы ошибок (JSON)</b>
+      <input type="file" id="bigDtcFile" accept=".json,.txt,.ndjson,application/json,text/plain" style="flex:1; min-width:0;"><button id="bigDtcClr" class="sec" data-i18n="dbClr">Стереть базу</button>
   </div>
+</section>
+<section id="tab-remote" class="tab-panel" role="tabpanel">
+  <h2 data-i18n="rmTitle">Удалённый просмотр</h2>
+  <div class="panel-note" data-i18n="rmNote"></div>
+  <div class="row"><button id="rmHost" class="sec" data-i18n="rmHost"></button><button id="rmView" class="sec" data-i18n="rmView"></button><button id="rmOff" class="sec" data-i18n="rmOff"></button></div>
+  <div id="rmBox" style="display:none"><div class="panel-note" id="rmStep"></div><textarea id="rmCode" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row" style="margin-top:calc(6*var(--u))"><button id="rmCopy" class="sec" data-i18n="rmCopy"></button><button id="rmShare" class="sec" data-i18n="rmShare"></button><button id="rmGo" class="sec" data-i18n="rmGo"></button></div></div>
+  <div class="panel-note" id="rmState"></div>
+  <div class="row"><input id="rmTurn" data-i18n="rmTurnPh" placeholder="TURN: turn:host:3478|user|pass" autocapitalize="off" autocomplete="off"></div>
 </section>
 <section id="tab-term" class="tab-panel" role="tabpanel">
   <div id="toolsTerm">
@@ -674,19 +707,14 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
   <h2 data-i18n="logTitle">Технический лог</h2><details><summary data-i18n="showLog">Показать лог обмена</summary><pre id="log"></pre></details>
   </div>
 </section>
-<section id="tab-help" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="helpTitle">Справка</h2>
-  <div class="panel-note" id="helpProto" data-i18n="helpProtoText" style="white-space:pre-line;font-size:calc(13*var(--u))"></div>
-  <div id="helpBody"></div>
-  <div class="panel-note" id="helpAbout" data-i18n="helpAbout"></div>
-</section>
+
 </main>
 <div id="task"><div class="box"><div class="hd"><div id="taskSpin" class="spin"></div><div id="taskTitle" data-i18n="taskTitle">Операция</div></div>
 <div id="taskTxt"></div><div id="taskBar"><i></i></div><div class="row"><button id="taskBtn" class="sec" data-i18n="hide">Скрыть</button></div></div></div>
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v66';
+const APP_VER = '02v67';
 (() => {
 'use strict';
 
@@ -1403,6 +1431,9 @@ Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U1
 Object.assign(LANG.ru, {minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
 Object.assign(LANG.en, {minVLbl: 'Minimum voltage for clearing codes, V', holdOptLbl: 'Confirm clearing by holding the button', navLiftLbl: 'Raise the bottom bar (Bluefy), px'});
 Object.assign(LANG.de, {minVLbl: 'Mindestspannung zum Löschen, V', holdOptLbl: 'Löschen durch Halten der Taste bestätigen', navLiftLbl: 'Untere Leiste anheben (Bluefy), px'});
+Object.assign(LANG.ru, {"subSetup": "Настройка", "subProfiles": "Профили", "subDict": "База ошибок", "subRemote": "Удалённый", "setupTitle": "Настройка диагностики", "bmwTitle": "Эксперименты (BMW)", "langTitle": "Язык", "moreActs": "Ещё: поделиться, CSV, лог", "makeReport": "Создать отчёт", "connHistTitle": "История подключений", "connHistNote": "Каждое подключение к адаптеру сохраняется автоматически: время, авто, протокол, последние значения, ошибки, блоки и действия. Хранятся последние 14 на автомобиль.", "connSaveAll": "Сохранить всё", "connShow": "Показать", "connShare": "Поделиться", "connDel": "Удалить", "connNone": "Подключений пока нет", "connFull": "Память заполнена. Сохранить все подключения в файл и удалить старые?", "connClrQ": "Удалить всю историю подключений?"});
+Object.assign(LANG.en, {"subSetup": "Setup", "subProfiles": "Profiles", "subDict": "DTC database", "subRemote": "Remote", "setupTitle": "Diagnostics setup", "bmwTitle": "Experiments (BMW)", "langTitle": "Language", "moreActs": "More: share, CSV, log", "makeReport": "Create report", "connHistTitle": "Connection history", "connHistNote": "Every adapter connection is saved automatically: time, car, protocol, last values, codes, modules and actions. Last 14 per car are kept.", "connSaveAll": "Save all", "connShow": "Show", "connShare": "Share", "connDel": "Delete", "connNone": "No connections yet", "connFull": "Storage is full. Save all connections to a file and delete the old ones?", "connClrQ": "Delete the whole connection history?"});
+Object.assign(LANG.de, {"subSetup": "Einrichtung", "subProfiles": "Profile", "subDict": "Fehlerdatenbank", "subRemote": "Fernzugriff", "setupTitle": "Diagnose-Einrichtung", "bmwTitle": "Experimente (BMW)", "langTitle": "Sprache", "moreActs": "Mehr: teilen, CSV, Log", "makeReport": "Bericht erstellen", "connHistTitle": "Verbindungsverlauf", "connHistNote": "Jede Adapterverbindung wird automatisch gespeichert: Zeit, Fahrzeug, Protokoll, letzte Werte, Codes, Module und Aktionen. Die letzten 14 pro Fahrzeug bleiben erhalten.", "connSaveAll": "Alles speichern", "connShow": "Anzeigen", "connShare": "Teilen", "connDel": "Löschen", "connNone": "Noch keine Verbindungen", "connFull": "Speicher voll. Alle Verbindungen in eine Datei sichern und alte löschen?", "connClrQ": "Gesamten Verbindungsverlauf löschen?"});
 let currentLang = (() => { try { return localStorage.getItem('appLang') || 'ru'; } catch (e) { return 'ru'; } })();
 function t(key, vars) {
   const s = (LANG[currentLang] && LANG[currentLang][key]) ?? LANG_BASE[key] ?? key;
@@ -3178,7 +3209,7 @@ async function doExt0(a) {
 function buttons() {
   $('#bScan').disabled = !running; { const bd = $('#bDsg'); if (bd) bd.disabled = !running; const bb = $('#bBat'); if (bb) bb.disabled = !running; }
   { const vb = $('#bVerify'), vr = vehRec(); if (vb) vb.disabled = !(running && vr && vr.mods && vr.mods.length && /CAN/.test(protoName) && !wwh); }
-  $('#bDemo').disabled = running;
+  { const bd = $('#bDemo'); bd.disabled = running; bd.style.display = (running || reconnecting) ? 'none' : ''; }
   $('#bRep').disabled = !running;
   $('#bRec').disabled = !running;
   $('#tSend').disabled = !running;
@@ -3187,7 +3218,7 @@ function buttons() {
   $('#bConn').disabled = running;
   $('#bStop').disabled = !(running || reconnecting);
   { const busy = running || reconnecting; $('#bConn').style.display = busy ? 'none' : ''; $('#bStop').style.display = busy ? '' : 'none'; }
-  $('#bRefresh').disabled = demo || !(running || reconnecting || dev);
+  { const br = $('#bRefresh'); br.disabled = demo || !(running || reconnecting || dev); br.style.display = (demo || !(running || reconnecting)) ? 'none' : ''; }
   const rv = remote.role === 'viewer' && !!remote.dc && remote.ready;
   $('#bRead').disabled = !(running || rv);
   $('#bClear').disabled = !(running || rv);
@@ -3199,7 +3230,8 @@ const UNITS = {
   unitC: [['unitC', v => v, 1], ['unitF', v => v * 9 / 5 + 32, 1]],
   unitKmh: [['unitKmh', v => v, 0], ['unitMph', v => v * 0.621371, 0]],
   unitGs: [['unitGs', v => v, 1], ['unitKgH', v => v * 3.6, 1]],
-  unitKm: [['unitKm', v => v, 0], ['unitMi', v => v * 0.621371, 0]]
+  unitKm: [['unitKm', v => v, 0], ['unitMi', v => v * 0.621371, 0]],
+  unitRpm: [['unitRpm', v => v, 0]]
 };
 let unitSel = {}, graphOn = new Set(), hist = {}, last = {};
 try { graphOn = new Set(JSON.parse(localStorage.getItem('graphOn') || '[]')); } catch (e) { graphOn = new Set(); }
@@ -4535,7 +4567,7 @@ function carShow() {
   const r0 = vehRec(); let n = (r0 && r0.name) || ''; if (!n) { try { n = localStorage.getItem('carName') || ''; } catch (e) {} }
   const det = [car.mk, car.year && ('~' + car.year), car.vin ? 'VIN ' + car.vin : (car.cal ? 'cal ' + car.cal : '')].filter(Boolean).join(' · ');
   const el = $('#carInfo');
-  if (el) el.textContent = [n, det, protoName && car.done ? protoName : ''].filter(Boolean).join(' · ') || t('unknownCar');
+  if (el) el.textContent = [n, det].filter(Boolean).join(' · ') || t('unknownCar');
 }
 async function wwhVin() {
   const h = hexBody(await send('22F190', 6000)), i = h.indexOf('62F190');
@@ -5401,8 +5433,64 @@ $('#bTrip').onclick = () => { trip = {km: 0, mv: 0, max: 0, pv: 0, pt: 0, g: 0};
 $('#bRep').onclick = () => { action = {t: 'report'}; };
 $('#bRepS').onclick = () => shareText('obd-report.txt', $('#report').textContent);
 
-const TAB_GROUPS = {monitor: ['monitor', 'trip'], diagnostics: ['diagnostics', 'dblocks', 'ddata', 'blocks'], tools: ['tools', 'term', 'help']};
-const TAB_LABEL = {monitor: 'tabMonitor', trip: 'tabTrip', diagnostics: 'subErrors', dblocks: 'subMods', ddata: 'subData', blocks: 'tabBlocks', tools: 'subSettings', term: 'subTerm', help: 'tabHelp'};
+// v67: история подключений — автозапись, до 14 на автомобиль, IndexedDB
+const CONN_MAX = 14;
+let connRec = null, connAt = 0, connList = [];
+const connKey = r => r.key || r.car || '—';
+function connSnap() {
+  const vals = []; document.querySelectorAll('#grid .card, #grid2 .card').forEach(c => { const sm = c.querySelector('small'), b = c.querySelector('b'), u = c.querySelector('.cv span'); if (sm && b && b.textContent !== '—') vals.push(sm.textContent + ': ' + b.textContent + ' ' + (u ? u.textContent : '')); });
+  const dt = ($('#dtc') || {}).innerText || '', md = ($('#mods') || {}).innerText || '';
+  return {vals, dtc: dt.slice(0, 1500), mods: md.slice(0, 1500), proto: protoName || '', volt: ($('#sbVolt') || {}).textContent || '', car: ($('#carInfo') || {}).textContent || '', key: (typeof vehKey === 'function' && vehKey()) || '', tl: repTimeline().slice(-60), log: repLogTail(40)};
+}
+function connText(r) {
+  return ['== ' + fmtTs(r.start) + (r.end ? ' → ' + fmtTs(r.end) : '') + ' ==', 'Авто: ' + r.car + (r.key ? ' · ' + r.key : ''), 'Протокол: ' + r.proto + ' · ' + r.volt + ' · v' + APP_VER, '', '— Значения —'].concat(r.vals && r.vals.length ? r.vals : ['—'], ['', '— Ошибки —', r.dtc || '—', '', '— Блоки —', r.mods || '—', '', '— Действия —'], r.tl || [], ['', '— Лог (хвост) —'], r.log || []).join('\n');
+}
+async function connLoad() { try { connList = (await kvGet('conns')) || []; } catch (e) { connList = []; } }
+async function connStore() {
+  const per = {}; connList.sort((a, b) => b.start - a.start);
+  connList = connList.filter(r => (per[connKey(r)] = (per[connKey(r)] || 0) + 1) <= CONN_MAX);
+  try { await kvSet('conns', connList); }
+  catch (e) {
+    if (confirm(t('connFull'))) { shareText('obd-connections.txt', connList.map(connText).join('\n\n')); connList = connList.slice(0, 3); try { await kvSet('conns', connList); } catch (e2) {} }
+  }
+  connUI();
+}
+async function connTick(final) {
+  try {
+    if (running && !demo && !connRec) { await connLoad(); connRec = {start: Date.now(), end: 0}; connAt = 0; connList.unshift(connRec); }
+    if (!connRec) return;
+    if (running || final) {
+      if (!final && Date.now() - connAt < 30000 && connAt) return;
+      Object.assign(connRec, connSnap()); connAt = Date.now();
+      if (final || !running) { connRec.end = Date.now(); connRec = null; }
+      await connStore();
+    }
+    if (!running && connRec) { Object.assign(connRec, connSnap()); connRec.end = Date.now(); connRec = null; await connStore(); }
+  } catch (e) {}
+}
+function connUI() {
+  const mkb = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sec'; b.textContent = txt; b.onclick = fn; return b; };
+  const box = $('#connList'); if (!box) return; box.textContent = '';
+  if (!connList.length) { box.className = 'panel-note'; box.textContent = t('connNone'); return; }
+  box.className = '';
+  connList.forEach(r => {
+    const d = document.createElement('div'); d.className = 'card srow';
+    const b = document.createElement('b'); b.textContent = fmtTs(r.start) + ' · ' + (r.car || '—');
+    const sm = document.createElement('small'); sm.textContent = (r.proto || '') + (r.end ? '' : ' · ●');
+    d.append(mkb(t('connDel'), async () => { connList = connList.filter(x => x !== r); try { await kvSet('conns', connList); } catch (e) {} connUI(); }), mkb(t('connShare'), () => shareText('obd-conn-' + r.start + '.txt', connText(r))), mkb(t('connShow'), () => { $('#connView').textContent = connText(r); }), b, sm);
+    box.appendChild(d);
+  });
+}
+setInterval(() => connTick(false), 5000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) connTick(false); });
+addEventListener('pagehide', () => { if (connRec) { Object.assign(connRec, connSnap()); try { kvSet('conns', connList); } catch (e) {} } });
+$('#connAll').onclick = () => shareText('obd-connections.txt', connList.map(connText).join('\n\n') || '—');
+$('#connClr').onclick = async () => { if (confirm(t('connClrQ'))) { connList = connList.filter(r => r === connRec); try { await kvSet('conns', connList); } catch (e) {} connUI(); $('#connView').textContent = ''; } };
+connLoad().then(connUI);
+{ const rp = $('#report'), rm = $('#repMore'); if (rp && rm) new MutationObserver(() => { rm.style.display = rp.textContent.trim() ? '' : 'none'; }).observe(rp, {childList: true, characterData: true, subtree: true}); }
+
+const TAB_GROUPS = {monitor: ['monitor', 'trip'], diagnostics: ['diagnostics', 'dblocks', 'ddata', 'blocks', 'dsetup'], tools: ['tools', 'dict', 'term', 'remote']};
+const TAB_LABEL = {monitor: 'tabMonitor', trip: 'tabTrip', diagnostics: 'subErrors', dblocks: 'subMods', ddata: 'subData', blocks: 'tabBlocks', dsetup: 'subSetup', tools: 'subProfiles', dict: 'subDict', term: 'subTerm', remote: 'subRemote'};
 const tabNav = {}; Object.keys(TAB_GROUPS).forEach(g => TAB_GROUPS[g].forEach(n => { tabNav[n] = g; }));
 let lastSub = {}; try { lastSub = JSON.parse(localStorage.getItem('obdSubs')) || {}; } catch (e) {}
 function buildSubbars() {
@@ -5659,7 +5747,6 @@ function applyGu() {
 }
 $('#guSel').onchange = () => { try { localStorage.setItem('guMode', $('#guSel').value); } catch (e) {} applyGu(); };
 window.addEventListener('resize', applyGu); applyGu();
-$('#bMore').onclick = () => $('#moreRow').classList.toggle('on');
 {
   const r = $('#rpmWarn'); let w = 5500; try { w = parseInt(localStorage.getItem('rpmWarn')) || 5500; } catch (e) {}
   r.value = w; THR['12'] = [w, w + 1000];
@@ -5709,9 +5796,9 @@ function v66Get(k, d) { try { const v = localStorage.getItem(k); return v === nu
 function v66Set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
 function getMinV() { const v = parseFloat(v66Get('obdMinV', '10')); return isFinite(v) && v >= 6 && v <= 14 ? v : 10; }
 function holdEnabled() { return v66Get('obdHold', '1') !== '0'; }
-function applyNavLift() { const px = parseInt(v66Get('obdNavLift', '0'), 10) || 0; document.documentElement.style.setProperty('--nav-lift', px + 'px'); const b = $('#navLiftVal'); if (b) b.textContent = px; }
+function applyNavLift() { const px = parseInt(v66Get('obdNavLift', '0'), 10) || 0; document.documentElement.style.setProperty('--nav-lift', px + 'px'); const b = document.querySelector('#navLiftVal'); if (b) b.textContent = px; }
 (function () {
-  const mv = $('#minV'), ho = $('#holdOpt'), nl = $('#navLift');
+  const mv = document.querySelector('#minV'), ho = document.querySelector('#holdOpt'), nl = document.querySelector('#navLift');
   if (mv) { mv.value = getMinV().toFixed(1); mv.onchange = () => { let v = parseFloat(String(mv.value).replace(',', '.')); if (!isFinite(v)) v = 10; v = Math.min(14, Math.max(6, v)); mv.value = v.toFixed(1); v66Set('obdMinV', v); vgOk = 0; }; }
   if (ho) { ho.checked = holdEnabled(); ho.onchange = () => v66Set('obdHold', ho.checked ? '1' : '0'); }
   if (nl) { nl.value = v66Get('obdNavLift', '0'); nl.oninput = () => { v66Set('obdNavLift', nl.value); applyNavLift(); }; }
