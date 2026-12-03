@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v67</title>
+<title>OBDnoPRO 02v69</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -377,6 +377,15 @@ dialog.mdlg{box-shadow:var(--ui-shadow)}
 }
 
 
+/* v69: сворачиваемые разделы */
+details.fold{background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+details.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;padding:0!important;background:none!important;border:0!important;min-height:calc(40*var(--u))}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary>h2{flex:1;margin:calc(8*var(--u)) 0}
+details.fold>summary::after{content:"";width:8px;height:8px;margin:0 8px 0 10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>:not(summary){margin-bottom:calc(6*var(--u))}
+
 /* v67 */
 h1{margin:0 0 calc(2*var(--u))!important;font-size:calc(18*var(--u))!important}
 .subbar{flex-wrap:wrap!important;overflow-x:visible!important}
@@ -430,7 +439,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   apply();
   document.addEventListener('DOMContentLoaded',function(){
     apply();
-    var dg=document.getElementById('thDiag');if(dg)dg.textContent='theme: '+(get('thId')||'buds')+' · '+getComputedStyle(document.documentElement).getPropertyValue('--accent')+' · 02v66';
+    var dg=document.getElementById('thDiag');if(dg)dg.textContent='theme: '+(get('thId')||'buds')+' · '+getComputedStyle(document.documentElement).getPropertyValue('--accent')+' · 02v69';
     var row=document.getElementById('thRow');
     function mark(){var id=get('thId')||'buds';[].forEach.call(document.querySelectorAll('#thRow button'),function(b){b.classList.toggle('on',b.getAttribute('data-th')===id);});
       var c=document.getElementById('thColor');if(c)c.value=get('thAcc')||T[id].accent;
@@ -448,7 +457,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v67</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500">02v69</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -662,7 +671,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <select id="guSel"><option value="auto" data-i18n="guAuto">Авто</option><option value="on" data-i18n="guOn">Вкл</option><option value="off" data-i18n="guOff">Выкл</option></select>
   </div>
 <div class="row"><label><input type="checkbox" id="roCb"> <span data-i18n="roMode">Безопасное чтение</span></label></div>
-<div class="row"><label><input type="checkbox" id="clrMov"> <span data-i18n="clrMoving">Разрешить стирание кодов в движении</span></label></div>
+
   <h2 data-i18n="profiles">Профили машин</h2>
   <div class="panel-note" data-i18n="profilesNote">Профиль (JSON) описывает блоки, параметры и процедуры конкретной модели. Свои данные добавляете вы сами.</div>
   <div class="row"><select id="prSel" style="flex:1;min-width:0"></select><button id="prEx" class="sec" data-i18n="example">Пример</button><button id="prDel" class="sec" data-i18n="delete">Удалить</button></div>
@@ -714,7 +723,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v67';
+const APP_VER = '02v69';
 (() => {
 'use strict';
 
@@ -4002,7 +4011,7 @@ function cmdClass(hc) {
   const svc = hc.slice(0, 2);
   if (BLOCKED_SVC.includes(svc)) return 'block';
   if (svc === '10') return SAFE_SESS.includes(hc.slice(2, 4)) ? 'other' : 'exp';
-  if (['11', '28', '2F', '31', '2E', '27', '85'].includes(svc)) return 'exp';
+  if (['11', '28', '2F', '31', '2E', '27', '85', '30', '32', '3B', '3C', '2C', '83', '86', '87', '08'].includes(svc)) return 'exp'; // v68: KWP IO/запись/память и OBD mode 08 раньше шли как 'other' мимо read-only
   if (svc === '14' || svc === '04') return 'clear';
   return 'other';
 }
@@ -4192,7 +4201,7 @@ async function voltFresh() {
 }
 let vgOk = 0;
 async function voltGate() {
-  if (Date.now() - vgOk < 5000) return true;
+  if (Date.now() - vgOk < 2000) return true;
   const v = await voltFresh();
   if (v === null) { bmOut(t('batteryBlock')); return false; }
   const minV = getMinV();
@@ -5364,11 +5373,14 @@ $('#bStop').onclick = () => { userStop = true; running = false; if (wakeFn) wake
 $('#bRefresh').onclick = forceRefresh;
 $('#bRead').onclick = () => {
   if (remote.role === 'viewer' && remote.dc) { taskShow(t('rmReadReq'), ''); rmSend({t: 'readDtc'}); return; }
+  if (action) { status(t('statusWaitOp')); return; }
   action = 'read';
 };
 $('#bClear').onclick = async () => {
   if (roGuard()) return;
+  if (action) { status(t('statusWaitOp')); return; }
   if (!(await holdConfirm(t('clearConfirmDtc2')))) return;
+  if (action) { status(t('statusWaitOp')); return; }
   if (remote.role === 'viewer' && remote.dc) { taskShow(t('rmClrReq'), ''); rmSend({t: 'clearDtc'}); return; }
   action = 'clear';
 };
@@ -5489,12 +5501,13 @@ $('#connClr').onclick = async () => { if (confirm(t('connClrQ'))) { connList = c
 connLoad().then(connUI);
 { const rp = $('#report'), rm = $('#repMore'); if (rp && rm) new MutationObserver(() => { rm.style.display = rp.textContent.trim() ? '' : 'none'; }).observe(rp, {childList: true, characterData: true, subtree: true}); }
 
-const TAB_GROUPS = {monitor: ['monitor', 'trip'], diagnostics: ['diagnostics', 'dblocks', 'ddata', 'blocks', 'dsetup'], tools: ['tools', 'dict', 'term', 'remote']};
+const TAB_GROUPS = {monitor: ['monitor', 'trip'], diagnostics: ['diagnostics', 'dblocks', 'ddata', 'blocks', 'dsetup'], tools: ['tools']};
 const TAB_LABEL = {monitor: 'tabMonitor', trip: 'tabTrip', diagnostics: 'subErrors', dblocks: 'subMods', ddata: 'subData', blocks: 'tabBlocks', dsetup: 'subSetup', tools: 'subProfiles', dict: 'subDict', term: 'subTerm', remote: 'subRemote'};
 const tabNav = {}; Object.keys(TAB_GROUPS).forEach(g => TAB_GROUPS[g].forEach(n => { tabNav[n] = g; }));
 let lastSub = {}; try { lastSub = JSON.parse(localStorage.getItem('obdSubs')) || {}; } catch (e) {}
 function buildSubbars() {
   Object.keys(TAB_GROUPS).forEach(g => TAB_GROUPS[g].forEach(n => {
+    if (TAB_GROUPS[g].length < 2) return; // v69: у «Настроек» одна страница, верхние вкладки не нужны
     const p = document.getElementById('tab-' + n); if (!p) return;
     const bar = document.createElement('div'); bar.className = 'subbar'; bar.setAttribute('role', 'tablist');
     TAB_GROUPS[g].forEach(k => {
@@ -5513,9 +5526,31 @@ function activateTab(name) {
   try { localStorage.setItem('obdTab', name); localStorage.setItem('obdSubs', JSON.stringify(lastSub)); } catch (e) {}
   if (name === 'monitor') requestAnimationFrame(() => active.forEach(m => { if (graphOn.has(m.k)) drawGraph(m); }));
 }
+// v69: «Настройки» — один блок со сворачиваемыми разделами; терминал перенесён в Диагностика → Сервис
+(function () {
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('obdSec')) || {}; } catch (e) {}
+  const persist = (d, key) => d.addEventListener('toggle', () => { saved[key] = d.open; try { localStorage.setItem('obdSec', JSON.stringify(saved)); } catch (e) {} });
+  const tools = document.getElementById('tab-tools'); if (!tools) return;
+  const main = document.getElementById('toolsMain') || tools;
+  ['tab-dict', 'tab-remote'].forEach(id => { const p = document.getElementById(id); if (p) while (p.firstChild) main.appendChild(p.firstChild); });
+  let cur = null;
+  Array.from(main.children).forEach(el => {
+    if (el.tagName === 'H2') {
+      const d = document.createElement('details'), sm = document.createElement('summary'), key = el.getAttribute('data-i18n') || el.textContent.trim();
+      d.className = 'fold'; main.replaceChild(d, el); sm.appendChild(el); d.appendChild(sm); d.open = !!saved[key]; persist(d, key); cur = d;
+    } else if (cur) cur.appendChild(el);
+  });
+  const term = document.getElementById('tab-term'), svc = document.getElementById('tab-blocks');
+  if (term && svc) {
+    const d = document.createElement('details'), sm = document.createElement('summary'), h = term.querySelector('h2');
+    d.className = 'fold'; if (h) sm.appendChild(h); d.appendChild(sm);
+    while (term.firstChild) d.appendChild(term.firstChild);
+    d.open = !!saved.term; persist(d, 'term'); svc.appendChild(d);
+  }
+})();
 buildSubbars();
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { const g = b.dataset.tab, l = lastSub[g]; activateTab(TAB_GROUPS[g].includes(l) ? l : g); }));
-try { const savedTab = localStorage.getItem('obdTab'); activateTab(savedTab && document.getElementById('tab-' + savedTab) ? savedTab : 'monitor'); } catch (e) { activateTab('monitor'); }
+try { const LEG = {dict: 'tools', remote: 'tools', term: 'blocks'}; let savedTab = localStorage.getItem('obdTab'); savedTab = LEG[savedTab] || savedTab; activateTab(savedTab && document.getElementById('tab-' + savedTab) ? savedTab : 'monitor'); } catch (e) { activateTab('monitor'); }
 snapUI();
 $('#snapClr').onclick = () => { if (snaps.length && confirm(t('snapClr') + '?')) { snaps = []; snapSave(); snapUI(); } };
 { const hd = $('#hudDtc'); if (hd) hd.onclick = e => { e.stopPropagation(); hd.style.display = 'none'; }; }
@@ -5738,7 +5773,7 @@ setTimeout(() => { try { if (adpAuto() && adpSaved() && !running && !dev && !dem
 // ===== v24: режим ГУ и меню «⋯» =====
 function clrMoving() { try { return localStorage.getItem('clrMoving') === '1'; } catch (e) { return false; } }
 { const cb = $('#bmwExpCb'); cb.checked = bmwExp(); cb.onchange = () => { try { localStorage.setItem('bmwExp', cb.checked ? '1' : '0'); } catch (e) {} }; }
-{ const cb = $('#clrMov'); cb.checked = clrMoving(); cb.onchange = () => { try { localStorage.setItem('clrMoving', cb.checked ? '1' : '0'); } catch (e) {} }; }
+
 function applyGu() {
   let m = 'auto'; try { m = localStorage.getItem('guMode') || 'auto'; } catch (e) {}
   const on = m === 'on' || (m === 'auto' && innerWidth >= 1000 && innerWidth > innerHeight);
@@ -5752,6 +5787,7 @@ window.addEventListener('resize', applyGu); applyGu();
   r.value = w; THR['12'] = [w, w + 1000];
   r.oninput = () => { const v = parseInt(r.value); if (v >= 2000 && v <= 12000) { THR['12'] = [v, v + 1000]; try { localStorage.setItem('rpmWarn', String(v)); } catch (e) {} } };
 }
+window.obdBusy = () => !!(running || reconnecting || action);
 })();
 </script>
  <script>
@@ -5784,8 +5820,12 @@ if ('serviceWorker' in navigator) {
       });
 
       let done = false;
+      const hadCtl = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!done) { done = true; location.reload(); }
+        if (done || !hadCtl) return;
+        done = true;
+        const go = () => { if (window.obdBusy && window.obdBusy()) { setTimeout(go, 3000); return; } location.reload(); };
+        go(); // v68: не перезагружать страницу посреди связи, чтения или стирания
       });
     } catch (err) {}
   });
@@ -5799,7 +5839,7 @@ function holdEnabled() { return v66Get('obdHold', '1') !== '0'; }
 function applyNavLift() { const px = parseInt(v66Get('obdNavLift', '0'), 10) || 0; document.documentElement.style.setProperty('--nav-lift', px + 'px'); const b = document.querySelector('#navLiftVal'); if (b) b.textContent = px; }
 (function () {
   const mv = document.querySelector('#minV'), ho = document.querySelector('#holdOpt'), nl = document.querySelector('#navLift');
-  if (mv) { mv.value = getMinV().toFixed(1); mv.onchange = () => { let v = parseFloat(String(mv.value).replace(',', '.')); if (!isFinite(v)) v = 10; v = Math.min(14, Math.max(6, v)); mv.value = v.toFixed(1); v66Set('obdMinV', v); vgOk = 0; }; }
+  if (mv) { mv.value = getMinV().toFixed(1); mv.onchange = () => { let v = parseFloat(String(mv.value).replace(',', '.')); if (!isFinite(v)) v = 10; v = Math.min(14, Math.max(6, v)); mv.value = v.toFixed(1); v66Set('obdMinV', v); }; }
   if (ho) { ho.checked = holdEnabled(); ho.onchange = () => v66Set('obdHold', ho.checked ? '1' : '0'); }
   if (nl) { nl.value = v66Get('obdNavLift', '0'); nl.oninput = () => { v66Set('obdNavLift', nl.value); applyNavLift(); }; }
   applyNavLift();
