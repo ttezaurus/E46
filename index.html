@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v69</title>
+<title>OBDnoPRO 02v71</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -683,6 +683,19 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row"><button id="bBmwK" type="button">BMW KWP: коды DDE по K-line (эксперимент; на E46/E83 не работает)</button></div>
   <pre id="bmwOut" style="white-space:pre-wrap;font-size:12px"></pre>
   </details>
+  <details id="mbDet"><summary>Mercedes OM64x (KWP, блок 12): форсунки</summary>
+  <div class="panel-note">Только чтение: 30 40…43 01. Сначала подключитесь к машине, зажигание включено, двигатель не обязателен.</div>
+  <div class="row"><button id="bInj" type="button">Прочитать коды форсунок</button><button id="bInjSave" type="button" class="sec">Сохранить бэкап</button></div>
+  <div class="row" style="align-items:center"><input id="injIn" placeholder="Код с форсунки, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><span id="injInR" style="font-size:12px"></span></div>
+  <div class="row" style="align-items:center"><select id="injCyl"><option value="1">цил.1</option><option value="2">цил.2</option><option value="3">цил.3</option><option value="4">цил.4</option></select><input id="injWr" placeholder="новый код, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><button id="bInjWr" type="button" class="sec">Записать (эксперимент)</button></div>
+  <div class="row"><button id="bInjRs" type="button" class="sec">Вернуть прежний код</button><button id="bInjSd" type="button" class="sec">Seed ×3</button></div>
+  <pre id="injOut" style="white-space:pre-wrap;font-size:12px"></pre>
+  </details>
+  <details id="bmwCanDet"><summary>BMW CAN: опрос блоков (6F1)</summary>
+  <div class="panel-note">Только чтение: 1A 80 и 18 02 FF FF по адресам найденных блоков (или по списку E8x, если скан ещё не делали).</div>
+  <div class="row"><button id="bBmwC" type="button">Опросить блоки</button></div>
+  <pre id="bmwCOut" style="white-space:pre-wrap;font-size:12px"></pre>
+  </details>
 </section>
 <section id="tab-dict" class="tab-panel" role="tabpanel">
   <h2 data-i18n="dictTitle">Словарь ошибок</h2>
@@ -723,7 +736,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v69';
+const APP_VER = '02v71';
 (() => {
 'use strict';
 
@@ -2995,6 +3008,81 @@ async function bmwKline() { // E46: DDE по K-line (BMW KWP2000, адрес 0x1
   }
   add('Готово. Пришли этот текст разработчику, если коды не прочитались.');
 }
+// v70: Mercedes OM64x по KWP2000 (блок 12): коды форсунок 30 4N 01. Только чтение, ничего не пишется. Формат кода проверен на 4 парах.
+const INJ_AL = 'ABCDEFGHIKLMNOPRSTUVWXYZ12345678';
+function injDecode(b) { if (b.length !== 5 || (b[3] & 15) || (b[4] & 7)) return null; const t = b.map(x => x.toString(2).padStart(8, '0')).join(''), u = t.slice(0, 28) + '00' + t.slice(32, 37); let o = ''; for (let i = 0; i < 35; i += 5) o += INJ_AL[parseInt(u.slice(i, i + 5), 2)]; return o; }
+function injEncode(c) { c = c.trim().toUpperCase(); if (!/^[A-IK-PR-Z1-8]{7}$/.test(c)) return {err: '7 символов: A–Z без J и Q, цифры 1–8'}; if (!'AEINSW15'.includes(c[5])) return {err: '6-я буква только A E I N S W 1 5'}; const s = [...c].map(x => INJ_AL.indexOf(x).toString(2).padStart(5, '0')).join(''), t = s.slice(0, 28) + '0000' + s.slice(30) + '000'; return {hex: t.match(/.{8}/g).map(x => parseInt(x, 2).toString(16).toUpperCase().padStart(2, '0')).join(' ')}; }
+let injRes = [];
+async function mbInit(add) {
+  for (const c of ['ATSP5', 'ATH1', 'ATSH8112F3', 'ATST64', 'ATFI']) { try { const r = await send(c, 12000); add(c + ' → ' + (r.join(' ') || '(пусто)')); if (c === 'ATFI' && /UNABLE|ERROR|NO DATA/.test(r.join(' '))) { add('Блок не ответил на быструю инициализацию'); return false; } } catch (e) { if (fatalErr(e)) throw e; add(c + ' → ' + errText(e)); return false; } }
+  return true;
+}
+async function mbInjRd(n) { let r = []; try { r = await send('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; return null; } const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})')); return m ? m[2].match(/../g).join(' ') : null; }
+// v71: ЭКСПЕРИМЕНТ — запись кода форсунки 30 4N 08: бэкап (в памяти и localStorage), подтверждение, обязательное чтение после записи. SecurityAccess (27) не реализован: если ЭБУ потребует, придёт 7F 30 33.
+async function mbInjWrite(cyl, hex) {
+  const o = $('#injOut'), add = s => { o.textContent += s + '\n'; };
+  const old = injRes.find(r => r.cyl === cyl);
+  if (!old) { add('Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода'); return; }
+  try { localStorage.setItem('injBackup', JSON.stringify({t: Date.now(), vin: car.vin || '', res: injRes})); } catch (e) {}
+  if (!confirm('Записать в цилиндр ' + cyl + ' байты ' + hex + '?\nСейчас там: ' + (old.code || '?') + ' (' + old.hex + ').\nЭто меняет настройки подачи в ЭБУ. Бэкап сохранён.')) return;
+  add('— запись цил.' + cyl + ': ' + old.hex + ' → ' + hex);
+  if (!(await mbInit(add))) return;
+  let r = []; try { r = await send('304' + (cyl - 1) + '08' + hex.replace(/ /g, ''), 8000); } catch (e) { if (fatalErr(e)) throw e; add('запись → ' + errText(e)); return; }
+  add('запись → ' + (r.join(' | ') || '(пусто)'));
+  if (/7F ?30 ?33/.test(r.join(' ').toUpperCase())) add('ЭБУ требует SecurityAccess (27): алгоритм ещё не найден');
+  const back = await mbInjRd(cyl - 1);
+  add('чтение после записи: ' + (back || 'нет ответа') + (back === hex ? '  ✓ совпало' : '  ✗ НЕ совпало' + (back === old.hex ? ' (осталось прежнее значение)' : '')));
+  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
+}
+async function mbSeed() {
+  const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Seed (27 01) ×3, ключ не отправляется\n';
+  if (!(await mbInit(add))) return;
+  for (let i = 0; i < 3; i++) { try { const r = await send('2701', 5000); add('27 01 → ' + (r.join(' | ') || '(пусто)')); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); } await sleep(500); }
+  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
+}
+async function mbInj() {
+  const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Mercedes KWP2000, блок 12, только чтение\n'; injRes = [];
+  for (const c of ['ATSP5', 'ATH1', 'ATSH8112F3', 'ATST64', 'ATFI']) { try { const r = await send(c, 12000); add(c + ' → ' + (r.join(' ') || '(пусто)')); if (c === 'ATFI' && /UNABLE|ERROR|NO DATA/.test(r.join(' '))) { add('Блок не ответил на быструю инициализацию'); return; } } catch (e) { if (fatalErr(e)) throw e; add(c + ' → ' + errText(e)); return; } }
+  for (let n = 0; n < 4; n++) {
+    let r = []; try { r = await send('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; add('цил.' + (n + 1) + ' → ' + errText(e)); continue; }
+    const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})'));
+    if (!m) { add('цил.' + (n + 1) + ': нет ответа (' + (r.join(' | ') || 'пусто') + ')'); continue; }
+    const b = m[2].match(/../g).map(x => parseInt(x, 16)), code = injDecode(b), hx = b.map(x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+    injRes.push({cyl: n + 1, code, hex: hx}); add('цил.' + (n + 1) + ': ' + (code || '? структура нарушена') + '  (' + hx + ')');
+  }
+  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
+  add(injRes.length ? 'Готово. «Сохранить бэкап» запишет коды в файл.' : 'Коды не прочитаны.');
+}
+// v70: BMW CAN (тестер 6F1, ATCEA = адрес блока, ответ 6xx F1 PCI данные). Только чтение: 1A 80, 18 02 FF FF.
+function bmwMsg(lines, ad) {
+  let d = [], need = 0;
+  for (const l of lines) {
+    const h = l.replace(/\s/g, '').toUpperCase(); if (!h.startsWith('6' + ad + 'F1')) continue;
+    const b = (h.slice(5).match(/../g) || []).map(x => parseInt(x, 16)), p = b[0] >> 4;
+    if (p === 0) { const x = b.slice(1, 1 + (b[0] & 15)); if (x[0] === 0x7F && x[2] === 0x78) continue; return x; }
+    if (p === 1) { need = ((b[0] & 15) << 8) | b[1]; d = b.slice(2); } else if (p === 2) d = d.concat(b.slice(1));
+  }
+  return need && d.length >= need ? d.slice(0, need) : (d.length ? d : null);
+}
+async function bmwCan() {
+  const o = $('#bmwCOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'BMW CAN 6F1, только чтение: 1A 80, 18 02 FF FF\n';
+  const q = async (c, to) => { try { return await send(c, to); } catch (e) { if (fatalErr(e)) throw e; return null; } };
+  const hx = a => a.map(x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+  for (const c of ['ATSP6', 'ATH1', 'ATCF600', 'ATCM700', 'ATST64', 'ATSH6F1']) await q(c, 3000);
+  const list = bmwHits.length ? bmwHits.slice() : ['00', '01', '12', '17', '29', '30', '40', '56', '60', '63', '64', '72', '78'];
+  try {
+    for (const ad of list) {
+      if (!running || taskCancel) break; status('BMW ' + ad); if (await q('ATCEA' + ad, 2000) === null) continue;
+      const id = bmwMsg(await q('1A80', 3000) || [], ad), dt = bmwMsg(await q('1802FFFF', 3000) || [], ad);
+      if (!id && !dt) { add(ad + ': нет ответа'); continue; }
+      let s = ad + ': ' + (id && id[0] === 0x5A ? 'ident ' + hx(id.slice(2, 12)) : (id ? hx(id) : '—'));
+      if (dt && dt[0] === 0x58) { const n = dt[1], c = []; for (let i = 0; i < n; i++) c.push(hx(dt.slice(2 + 3 * i, 4 + 3 * i)).replace(' ', '') + ' (' + hx(dt.slice(4 + 3 * i, 5 + 3 * i)) + ')'); s += n ? '\n   коды: ' + c.join(', ') : '\n   ошибок нет'; }
+      else if (dt) s += '\n   18 → ' + hx(dt);
+      add(s);
+    }
+  } finally { await q('ATCEA', 2000); }
+  add('Готово.');
+}
 function didMatch(by, refs) {
   const hits = [];
   for (const n of [1, 2, 4]) for (let i = 0; i + n <= by.length && i < 8; i += n) {
@@ -4022,7 +4110,7 @@ const toAscii = h => (h.match(/../g) || []).map(x => parseInt(x, 16)).map(c => c
 const spaced = h => (h.match(/../g) || []).join(' ');
 const expOn = () => $('#expOn').checked;
 const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const PEND_RE = /7F[0-9A-F]{2}78/, SAFE_RETRY = ['10', '18', '19', '1A', '21', '22', '3E'];
+const PEND_RE = /7F[0-9A-F]{2}78/, SAFE_RETRY = ['10', '14', '18', '19', '1A', '21', '22', '3E']; // v70: 14 (clear) добавлен — лог BMW 1er показал блок, отвечавший 7F 14 78 несколько раз подряд перед реальным стиранием
 // После 7F xx 78 блок «досчитывает»: повтор запроса каждые 0,8 с перезапускает расчёт (на Passat 12 повторов подряд не давали ответа), поэтому
 // сначала ждём запоздалый кадр (onData копит его в buf, пока нет активной команды), и лишь потом спрашиваем ещё раз (до 3 раз).
 async function lateLines(ms) {
@@ -4345,7 +4433,14 @@ function initBlocks() {
     if (roGuard()) return;
     const m = bmMod(); if (!m) return;
     if (!(await holdConfirm(t('clearModulePrompt', {m: MODN[m.req] || m.req, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : '')))) return;
-    runAct(async () => { if (!(await clearGate())) return; await udsSetup(m); const cr = await clearAny(m); bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : '')); }, false, t('clearBlockDtc') + ' ' + m.req);
+    runAct(async () => {
+      if (!(await clearGate())) return;
+      const b = await countCodes(m); await udsSetup(m);
+      const cr = await clearAny(m);
+      if (cr.ok && !cr.r.pos) await sleep(2500); // v70: ответ был 7F xx 78 (занято) — даём блоку время и перечитываем, как на BMW 1er (блок 60/72 в логе)
+      const a = await countCodes(m);
+      bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : '') + ' · ' + (b >= 0 ? b : '?') + ' → ' + (a >= 0 ? a : '?'));
+    }, false, t('clearBlockDtc') + ' ' + m.req);
   };
   $('#bmRead').onclick = () => bmRead($('#bmDid').value);
   { const pb = $('#bmPre'); if (pb) [['0286', 'клемма 30 (тест)'], ['2203', 'пробег (тест)'], ['F40D', 'speed'], ['F40C', 'rpm'], ['F19E', 'ODX']].forEach(([d, n]) => { const b = document.createElement('button'); b.className = 'sec'; b.textContent = d; b.title = n; b.onclick = () => { $('#bmDid').value = d; bmRead(d, n); }; pb.appendChild(b); }); }
@@ -5385,6 +5480,13 @@ $('#bClear').onclick = async () => {
   action = 'clear';
 };
 $('#bBmwK').onclick = () => runAct(async () => { await bmwKline(); }, false, 'E46 K-line');
+$('#bInj').onclick = () => runAct(async () => { await mbInj(); }, false, 'Mercedes KWP');
+$('#bBmwC').onclick = () => runAct(async () => { await bmwCan(); }, false, 'BMW CAN');
+$('#injIn').oninput = e => { const v = e.target.value.trim(), r = injEncode(v); $('#injInR').textContent = v ? (r.err ? '✗ ' + r.err : r.hex) : ''; };
+$('#bInjWr').onclick = () => { const e = injEncode($('#injWr').value), c = +$('#injCyl').value; if (e.err) { $('#injOut').textContent = '✗ ' + e.err; return; } runAct(async () => { await mbInjWrite(c, e.hex); }, false, 'Mercedes KWP запись'); };
+$('#bInjRs').onclick = () => { const c = +$('#injCyl').value, old = injRes.find(r => r.cyl === c); if (!old) { $('#injOut').textContent = 'Нет бэкапа: сначала прочитайте коды'; return; } runAct(async () => { await mbInjWrite(c, old.hex); }, false, 'Mercedes KWP откат'); };
+$('#bInjSd').onclick = () => runAct(async () => { await mbSeed(); }, false, 'Mercedes seed');
+$('#bInjSave').onclick = () => { if (!injRes.length) return; shareText('injectors-' + (car.vin || 'novin') + '.txt', ['# Форсунки ' + new Date().toISOString() + ' ' + APP_VER, 'VIN ' + (car.vin || '-')].concat(injRes.map(r => 'цил.' + r.cyl + ' ' + (r.code || '?') + ' ' + r.hex)).join('\n') + '\n'); };
 $('#dsGo').onclick = () => runAct(async () => { await didScan(); }, false, 'DID scan');
 $('#dsStop').onclick = () => { stopScan = true; };
 $('#bLog').onclick = () => shareText('obd-log.txt', '# ' + new Date().toISOString() + ' ' + APP_VER + ' VIN ' + ((car && car.vin) || '-') + ' ECT ' + (last['5'] !== undefined ? last['5'] : '?') + ' RPM ' + (last['12'] !== undefined ? last['12'] : '?') + '\n' + logBuf);
