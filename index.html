@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v71</title>
+<title>OBDnoPRO 02v72</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -225,7 +225,8 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 .sev-w{background:var(--card)}.sev-y{background:rgba(240,160,32,.17);border-left-color:#f0a020}.sev-r{background:rgba(198,40,40,.17);border-left-color:var(--danger)}
 #hold,#hold *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #hold .hb{touch-action:none}
-#hold{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+dialog#hold{position:fixed;inset:0;z-index:150;margin:0;padding:0;border:0;width:100%;height:100%;max-width:100vw;max-height:100vh;background:transparent;display:flex;align-items:center;justify-content:center}
+dialog#hold::backdrop{background:rgba(0,0,0,.55)}
 #hold .box{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(92vw,440px);box-sizing:border-box}
 #hold .msg{white-space:pre-line;margin-bottom:14px;max-height:45vh;overflow:auto}
 #hold .hb{position:relative;overflow:hidden;width:100%;min-height:52px;background:var(--danger)}
@@ -736,7 +737,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v71';
+const APP_VER = '02v72';
 (() => {
 'use strict';
 
@@ -2071,11 +2072,13 @@ async function readModCodes(m) {
 function holdConfirm(msg) { // v65: опасное действие подтверждается удержанием кнопки 1 с (v66: можно отключить в настройках)
   if (!holdEnabled()) return Promise.resolve(confirm(msg));
   return new Promise(res => {
-    const o = document.createElement('div'); o.id = 'hold';
+    const o = document.createElement('dialog'); o.id = 'hold';
     o.innerHTML = '<div class="box"><div class="msg"></div><button class="hb danger"><i></i><span>Удерживайте / Hold</span></button><button class="sec" style="width:100%;margin-top:8px">✕</button></div>';
     o.querySelector('.msg').textContent = msg; document.body.appendChild(o);
+    o.addEventListener('cancel', e => e.preventDefault()); // Esc/назад не закрывает втихую — закрывать явной кнопкой
+    try { o.showModal(); } catch (e) {} // v72: dialog-в-top-layer — окно теперь поверх уже открытой карточки блока (modDialog), а не позади неё
     const hb = o.querySelector('.hb'), bar = hb.querySelector('i'); let tm = null;
-    const done = v => { clearTimeout(tm); o.remove(); res(v); };
+    const done = v => { clearTimeout(tm); try { o.close(); } catch (e) {} o.remove(); res(v); };
     const stop = () => { clearTimeout(tm); tm = null; bar.style.transition = 'width .15s'; bar.style.width = '0'; };
     hb.onpointerdown = e => { e.preventDefault(); bar.style.transition = 'width 1s linear'; bar.style.width = '100%'; tm = setTimeout(() => done(true), 1000); };
     hb.onpointerup = hb.onpointerleave = hb.onpointercancel = stop; hb.oncontextmenu = e => e.preventDefault(); o.onselectstart = e => e.preventDefault(); o.ontouchstart = e => { if (e.target.closest('.hb')) e.preventDefault(); }; try { getSelection().removeAllRanges(); } catch (e) {}
@@ -2852,6 +2855,8 @@ const isAirMod = m => /air.?bag|^air$|\bsrs\b|crash|restraint|подуш/i.test(
 // Единое стирание: UDS 14 FFFFFF; если блок не UDS (NRC 11/12/13) или нужна сессия (7F/80) — KWP 14 FF 00 (Mercedes и др.)
 const kwpClr = new Set(); // v61: modules that answered only to KWP 14 FF 00 (skip the UDS 14 FF FF FF that gives NO DATA)
 async function clearAny(m) {
+  // v72: сперва расширенная сессия — часть блоков без неё отвечает 22 (conditionsNotCorrect) вместо честного 7F/80
+  await ud('1003', 3000).catch(() => {});
   const kwpTry = async () => {
     const k = await ud('14FF00', 10000);
     log('KWP ' + m.req + ' clear 14 FF 00: ' + (k.raw && k.raw.length ? k.raw.join(' | ') : 'no answer'));
@@ -2869,6 +2874,7 @@ async function clearAny(m) {
     if (k.pos || k.pend) return {ok: true, r: k, kind: 'OBD 04'};
   }
   if (['7F', '80'].includes(r.nrc)) { await kwpSession(m); r = await ud('14FFFFFF', 10000); if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'}; }
+  if (r.nrc === '22') { await sleep(1500); r = await ud('14FFFFFF', 10000); if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'}; } // v72: «условия не те» часто означает «попробуй ещё раз» — одна повторная попытка
   if (!r.h || ['11', '12', '13', '7F', '80'].includes(r.nrc)) return await kwpTry();
   return {ok: false, r};
 }
